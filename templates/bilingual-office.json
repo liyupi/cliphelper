@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0",
+  "id": "bilingual-office-pack",
+  "name": "Bilingual Office & Indie Operations Pack",
+  "nameZh": "中英双语办公与运营效率包",
+  "description": "Smart Pinboard rules for meeting invites and invoice/tax records, plus ZH/EN email, invoicing, and meeting notes templates.",
+  "descriptionZh": "自动归类会议链接与发票抬头，内置中英双语邮件、开票信息与会议纪要动态模板。",
+  "category": "office",
+  "author": "ClipHelper Community",
+  "license": "MIT",
+  "smartRules": [
+    {
+      "id": "office-rule-meeting-links",
+      "name": "Auto-collect Meeting Links",
+      "nameZh": "自动收集线上会议链接",
+      "description": "Matches Zoom, Google Meet, Microsoft Teams, Feishu, and Tencent Meeting URLs.",
+      "targetPinboard": "Meetings",
+      "pinboardColor": "#3B82F6",
+      "match": {
+        "type": "regex",
+        "pattern": "https?:\\/\\/(?:[a-z0-9-]+\\.)?(?:zoom\\.us|meet\\.google\\.com|teams\\.microsoft\\.com|meeting\\.tencent\\.com|vc\\.feishu\\.cn)\\/[^\\s]+",
+        "flags": "i"
+      },
+      "tags": ["meeting", "calendar"]
+    },
+    {
+      "id": "office-rule-tax-invoice",
+      "name": "Auto-collect Invoice & Tax IDs",
+      "nameZh": "自动收集发票抬头与税号",
+      "description": "Detects Chinese Unified Social Credit Codes (18-char) or international invoice references.",
+      "targetPinboard": "Finance",
+      "pinboardColor": "#22C55E",
+      "match": {
+        "type": "regex",
+        "pattern": "(?:9[123]\\d{6}[0-9A-HJ-NPQRTUWXY]{10}|Invoice\\s*#\\s*[A-Z0-9-]{4,})",
+        "flags": "i"
+      },
+      "tags": ["invoice", "finance"]
+    }
+  ],
+  "snippets": [
+    {
+      "id": "office-en-followup-email",
+      "title": "Concise Follow-Up Email (EN)",
+      "titleZh": "简洁英文跟进邮件",
+      "trigger": ";emailen",
+      "content": "Hi {{input:Recipient}},\n\nFollowing up on {{input:Topic}} — here are the key next steps:\n- {{clipboard}}\n\nLet me know if you have any questions or prefer a quick 15-minute sync this week.\n\nBest,\n{{input:SenderName}}",
+      "variables": ["input:Recipient", "input:Topic", "clipboard", "input:SenderName"],
+      "tags": ["email", "en"]
+    },
+    {
+      "id": "office-zh-followup-email",
+      "title": "Concise Follow-Up Email (ZH)",
+      "titleZh": "简洁中文跟进邮件",
+      "trigger": ";emailzh",
+      "content": "{{input:Recipient}} 您好，\n\n跟进一下「{{input:Topic}}」的最新进展，核心事项如下：\n- {{clipboard}}\n\n如有任何需要补充或确认的地方，欢迎随时回复，感谢支持！\n\n祝好，\n{{input:SenderName}}",
+      "variables": ["input:Recipient", "input:Topic", "clipboard", "input:SenderName"],
+      "tags": ["email", "zh"]
+    },
+    {
+      "id": "office-bilingual-invoice-block",
+      "title": "Bilingual Invoice / Fapiao Billing Block",
+      "titleZh": "中英双语发票抬头信息模板",
+      "trigger": ";invoice",
+      "content": "Company / 抬头: {{input:CompanyName}}\nTax ID / 税号: {{input:TaxId}}\nAddress / 地址: {{input:Address}}\nBank & Account / 开户行及账号: {{input:BankAccount}}\nEmail for e-Invoice / 收票邮箱: {{input:BillingEmail}}",
+      "variables": ["input:CompanyName", "input:TaxId", "input:Address", "input:BankAccount", "input:BillingEmail"],
+      "tags": ["invoice", "bilingual"]
+    },
+    {
+      "id": "office-meeting-notes",
+      "title": "Structured Meeting Notes (ZH/EN)",
+      "titleZh": "结构化会议纪要模板",
+      "trigger": ";mnotes",
+      "content": "# {{input:Topic}} — Meeting Notes ({{date}})\n\n## Attendees / 参会人\n- {{input:Attendees}}\n\n## Key Decisions / 核心结论\n- {{clipboard}}\n\n## Action Items / 待办事项\n- [ ] [Owner] Task — Due YYYY-MM-DD",
+      "variables": ["input:Topic", "date", "input:Attendees", "clipboard"],
+      "tags": ["meetings", "notes", "bilingual"]
+    },
+    {
+      "id": "office-weekly-update",
+      "title": "Async Weekly Status Update",
+      "titleZh": "异步周报模板（进度 / 下周计划 / 风险）",
+      "trigger": ";weekly",
+      "content": "### Weekly Update ({{date}}) — {{input:Project}}\n\n**Shipped / 本周完成**\n- {{clipboard}}\n\n**Next / 下周计划**\n- {{input:NextPriority}}\n\n**Blockers / 阻塞与风险**\n- None",
+      "variables": ["date", "input:Project", "clipboard", "input:NextPriority"],
+      "tags": ["weekly", "bilingual"]
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "office-clean-paste",
+      "name": "Clean Office Plain-Text Paste",
+      "nameZh": "办公文档纯文本净化粘贴",
+      "description": "Strips Markdown, hidden characters, non-breaking spaces, and URL trackers for clean email/doc pasting.",
+      "steps": [
+        { "op": "remove_invisible_watermarks" },
+        { "op": "normalize_whitespace" },
+        { "op": "strip_markdown" },
+        { "op": "strip_url_trackers" },
+        { "op": "trim_trailing_whitespace" }
+      ]
+    }
+  ]
+}

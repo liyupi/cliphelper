@@ -1,0 +1,46 @@
+{
+  "name": "cliphelper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform clipboard manager (macOS/Windows/Linux) open toolkit: AI text cleaner, local MCP server for Claude Code, Cursor, Codex, Windsurf & DeepSeek Harness, 3 AI Agent Skills, Smart Pinboard packs, and bilingual docs.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "keywords": [
+    "clipboard-manager",
+    "cliphelper",
+    "cross-platform",
+    "macos",
+    "windows",
+    "linux",
+    "ai-text-cleaner",
+    "ai-watermark",
+    "mcp",
+    "mcp-server",
+    "agent-skills",
+    "claude-code",
+    "cursor",
+    "codex",
+    "windsurf",
+    "deepseek-harness",
+    "antigravity",
+    "secret-redaction",
+    "privacy",
+    "sqlite"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liyupi/cliphelper.git"
+  },
+  "scripts": {
+    "test": "node --test packages/ai-text-cleaner/test/cleaner.test.mjs packages/mcp-server/test/mcp.test.mjs && node scripts/validate-templates.mjs && node scripts/validate-skills.mjs",
+    "test:cleaner": "node --test packages/ai-text-cleaner/test/cleaner.test.mjs",
+    "test:mcp": "node --test packages/mcp-server/test/mcp.test.mjs",
+    "validate:templates": "node scripts/validate-templates.mjs",
+    "validate:skills": "node scripts/validate-skills.mjs",
+    "seo:dry-run": "node scripts/submit-seo.mjs --dry-run"
+  },
+  "homepage": "https://jianqiezhushou.com?utm_source=github&utm_medium=package&utm_campaign=cliphelper"
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "id": "developers-pack",
+  "name": "Developers & DevOps Pack",
+  "nameZh": "开发者与运维效率包",
+  "description": "Smart Pinboard auto-rules for Code, URLs, JSON payloads, and Error Traces, plus dynamic Git, Docker, SQL, and Regex snippets.",
+  "descriptionZh": "自动归类代码、链接、JSON 与错误堆栈的智能看板规则，以及 Git / Docker / SQL / 正则动态片段。",
+  "category": "developers",
+  "author": "ClipHelper Community",
+  "license": "MIT",
+  "smartRules": [
+    {
+      "id": "dev-rule-code-snippets",
+      "name": "Auto-collect Code Snippets",
+      "nameZh": "自动收集代码片段",
+      "description": "Matches multi-line code copied from IDEs or containing common function/import syntax.",
+      "targetPinboard": "Code",
+      "pinboardColor": "#6366F1",
+      "match": {
+        "type": "regex",
+        "pattern": "(?:^|\\n)(?:export\\s+|import\\s+|const\\s+|function\\s+|class\\s+|def\\s+|fn\\s+|func\\s+|SELECT\\s+|CREATE\\s+TABLE|docker\\s+)",
+        "flags": "m",
+        "sourceApps": ["Cursor", "Visual Studio Code", "WebStorm", "Xcode", "iTerm2", "Warp", "Terminal"]
+      },
+      "tags": ["code", "dev"]
+    },
+    {
+      "id": "dev-rule-clean-urls",
+      "name": "Auto-collect & Clean URLs",
+      "nameZh": "自动收集并净化链接",
+      "description": "Collects copied HTTP(S) URLs and strips UTM / ad tracking parameters automatically.",
+      "targetPinboard": "Links",
+      "pinboardColor": "#0EA5E9",
+      "match": {
+        "type": "regex",
+        "pattern": "^https?:\\/\\/[^\\s]+$",
+        "flags": "i"
+      },
+      "tags": ["url", "bookmarks"],
+      "actions": ["strip_url_trackers"]
+    },
+    {
+      "id": "dev-rule-json-payloads",
+      "name": "Auto-collect JSON Payloads",
+      "nameZh": "自动收集 JSON 数据",
+      "description": "Routes copied API JSON objects and arrays to a dedicated JSON Pinboard.",
+      "targetPinboard": "JSON",
+      "pinboardColor": "#10B981",
+      "match": {
+        "type": "regex",
+        "pattern": "^\\s*(?:\\{[\\s\\S]*\"[^\"]+\"\\s*:[\\s\\S]*\\}|\\[[\\s\\S]*\\])\\s*$",
+        "flags": ""
+      },
+      "tags": ["json", "api"],
+      "actions": ["format_json"]
+    },
+    {
+      "id": "dev-rule-error-traces",
+      "name": "Auto-collect Error Stack Traces",
+      "nameZh": "自动收集错误堆栈日志",
+      "description": "Captures JS/TS, Python, Go, Java, and Rust stack traces and redacts leaked credentials.",
+      "targetPinboard": "Error Traces",
+      "pinboardColor": "#EF4444",
+      "match": {
+        "type": "regex",
+        "pattern": "(?:Traceback \\(most recent call last\\)|at\\s+\\S+\\s+\\([^\\)]+:\\d+:\\d+\\)|panic:|Exception in thread|thread '[^']+' panicked at)",
+        "flags": "m"
+      },
+      "tags": ["debug", "stacktrace"],
+      "actions": ["redact_secrets"]
+    }
+  ],
+  "snippets": [
+    {
+      "id": "dev-git-worktree-clean",
+      "title": "Git Worktree & Merged Branch Cleanup",
+      "titleZh": "Git 清理已合并分支",
+      "trigger": ";gitclean",
+      "content": "git fetch --prune && git branch --merged main | grep -Ev '(^\\*|main|master|develop)' | xargs -r git branch -d",
+      "tags": ["git", "cli"]
+    },
+    {
+      "id": "dev-git-commit-conv",
+      "title": "Conventional Commit Message",
+      "titleZh": "规范化 Git 提交信息",
+      "trigger": ";gcommit",
+      "content": "{{input:Type|feat}}({{input:Scope|core}}): {{input:Summary}}\n\nContext:\n{{clipboard}}",
+      "variables": ["input:Type", "input:Scope", "input:Summary", "clipboard"],
+      "tags": ["git", "workflow"]
+    },
+    {
+      "id": "dev-docker-logs-tail",
+      "title": "Docker Follow Logs (Last 200 Lines)",
+      "titleZh": "Docker 实时查看最近 200 行日志",
+      "trigger": ";dlogs",
+      "content": "docker logs --tail 200 -f {{input:ContainerName}}",
+      "variables": ["input:ContainerName"],
+      "tags": ["docker", "devops"]
+    },
+    {
+      "id": "dev-docker-disk-reclaim",
+      "title": "Docker Safe Disk Space Reclaim",
+      "titleZh": "Docker 安全清理磁盘空间",
+      "trigger": ";dprune",
+      "content": "docker system df && docker builder prune --filter \"until=168h\" -f && docker image prune -f",
+      "tags": ["docker", "devops"]
+    },
+    {
+      "id": "dev-sql-pg-slow-queries",
+      "title": "PostgreSQL Top 10 Slowest Queries",
+      "titleZh": "PostgreSQL 查询最慢的 10 条 SQL",
+      "trigger": ";pgslow",
+      "content": "SELECT calls, round(mean_exec_time::numeric, 2) AS avg_ms, round(total_exec_time::numeric, 2) AS total_ms, left(query, 120) AS query\nFROM pg_stat_statements\nORDER BY mean_exec_time DESC\nLIMIT 10;",
+      "tags": ["sql", "postgres"]
+    },
+    {
+      "id": "dev-sql-table-sizes",
+      "title": "PostgreSQL Largest Tables & Indexes",
+      "titleZh": "PostgreSQL 查看最大表和索引占用",
+      "trigger": ";pgsize",
+      "content": "SELECT relname AS table_name, pg_size_pretty(pg_total_relation_size(relid)) AS total_size, pg_size_pretty(pg_indexes_size(relid)) AS index_size\nFROM pg_catalog.pg_statio_user_tables\nORDER BY pg_total_relation_size(relid) DESC\nLIMIT 15;",
+      "tags": ["sql", "postgres"]
+    },
+    {
+      "id": "dev-regex-semver",
+      "title": "Regex: Strict SemVer 2.0",
+      "titleZh": "正则：严格语义化版本号 SemVer 2.0",
+      "trigger": ";rxsemver",
+      "content": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "tags": ["regex"]
+    },
+    {
+      "id": "dev-curl-json-post",
+      "title": "cURL JSON POST with Clipboard URL",
+      "titleZh": "使用剪贴板 URL 发送 JSON POST 请求",
+      "trigger": ";cpost",
+      "content": "curl -sS -X POST \"{{clipboard}}\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"key\": \"{{input:Value}}\"}' | jq .",
+      "variables": ["clipboard", "input:Value"],
+      "tags": ["curl", "http", "api"]
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "dev-safe-error-paste",
+      "name": "Safe Error Trace Paste",
+      "nameZh": "错误日志脱敏粘贴",
+      "description": "Strips invisible characters and redacts API keys/JWTs/DB URLs before pasting logs into issues or LLMs.",
+      "triggerShortcut": "CmdOrCtrl+Shift+R",
+      "steps": [
+        { "op": "remove_invisible_watermarks" },
+        { "op": "remove_bidi_overrides" },
+        { "op": "redact_secrets" },
+        { "op": "trim_trailing_whitespace" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="ClipHelper — Cross-Platform Clipboard Manager, AI Text Cleaner, Local MCP Server, and Agent Skills (macOS / Windows / Linux)">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="55%" stop-color="#111834" />
+      <stop offset="100%" stop-color="#171E3D" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="55%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.25" />
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="18%" cy="42%" r="42%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowRight" cx="86%" cy="28%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas & subtle dot/grid texture -->
+  <rect width="1200" height="320" rx="20" fill="url(#bg)" />
+  <rect width="1200" height="320" rx="20" fill="url(#grid)" />
+  <rect width="1200" height="320" rx="20" fill="url(#glowLeft)" />
+  <rect width="1200" height="320" rx="20" fill="url(#glowRight)" />
+  <rect x="1" y="1" width="1198" height="318" rx="19" fill="none" stroke="url(#cardStroke)" stroke-width="1.5" />
+
+  <!-- Original ClipHelper Geometric Mascot Mark (Clipboard + Spark + Shield Bolt) -->
+  <g transform="translate(64, 66)">
+    <!-- Outer badge -->
+    <rect x="0" y="0" width="152" height="188" rx="30" fill="#141C38" stroke="url(#accent)" stroke-width="2.5" />
+    <!-- Clipboard clip top bar -->
+    <rect x="44" y="-12" width="64" height="24" rx="10" fill="url(#accent)" />
+    <circle cx="76" cy="0" r="4.5" fill="#0B1020" />
+    <!-- Mascot friendly visor / eyes -->
+    <rect x="24" y="34" width="104" height="54" rx="16" fill="#0B1020" stroke="#334155" stroke-width="1.5" />
+    <circle cx="56" cy="61" r="8" fill="#38BDF8" />
+    <circle cx="96" cy="61" r="8" fill="#818CF8" />
+    <circle cx="58.5" cy="58.5" r="2.5" fill="#FFFFFF" />
+    <circle cx="98.5" cy="58.5" r="2.5" fill="#FFFFFF" />
+    <path d="M 68 72 Q 76 79 84 72" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" />
+    <!-- Clean stacked clip lines -->
+    <rect x="26" y="106" width="66" height="10" rx="5" fill="#6366F1" fill-opacity="0.85" />
+    <rect x="26" y="126" width="98" height="10" rx="5" fill="#38BDF8" fill-opacity="0.55" />
+    <rect x="26" y="146" width="54" height="10" rx="5" fill="#94A3B8" fill-opacity="0.40" />
+    <!-- Redaction shield micro-badge -->
+    <g transform="translate(96, 134)">
+      <path d="M 18 0 L 34 6 V 18 C 34 28 27 35 18 39 C 9 35 2 28 2 18 V 6 Z" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-width="2" />
+      <path d="M 12 19 L 16.5 23.5 L 25 14.5" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Main Typography -->
+  <g transform="translate(260, 74)">
+    <!-- Eyebrow pill -->
+    <rect x="0" y="0" width="328" height="28" rx="14" fill="#6366F1" fill-opacity="0.18" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1" />
+    <text x="16" y="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" fill="#C7D2FE" letter-spacing="0.4">MIT OPEN SOURCE  •  ZERO RUNTIME DEPS</text>
+
+    <!-- Title -->
+    <text x="0" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="800" fill="#F8FAFC" letter-spacing="-1.2">ClipHelper</text>
+    <text x="274" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="52" font-weight="700" fill="url(#accent)" letter-spacing="-1.0">Open</text>
+    <text x="424" y="80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="600" fill="#94A3B8">剪切助手 2.0 开源生态</text>
+
+    <!-- Subtitle -->
+    <text x="0" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18.5" fill="#CBD5E1">
+      Cross-Platform Clipboard · AI Text Cleaner · Local MCP · Agent Skills
+    </text>
+
+    <!-- Capability pills -->
+    <g transform="translate(0, 148)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+      <rect x="0" y="0" width="212" height="36" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1" />
+      <circle cx="18" cy="18" r="4.5" fill="#34D399" />
+      <text x="32" y="22.5" fill="#E2E8F0">@cliphelper/mcp-server</text>
+
+      <rect x="226" y="0" width="248" height="36" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1" />
+      <circle cx="244" cy="18" r="4.5" fill="#38BDF8" />
+      <text x="258" y="22.5" fill="#E2E8F0">@cliphelper/ai-text-cleaner</text>
+
+      <rect x="488" y="0" width="210" height="36" rx="10" fill="#1E293B" stroke="#475569" stroke-width="1" />
+      <circle cx="506" cy="18" r="4.5" fill="#A78BFA" />
+      <text x="520" y="22.5" fill="#E2E8F0">Smart Pinboard Packs</text>
+    </g>
+  </g>
+
+  <!-- Right subtle terminal snippet accent -->
+  <g transform="translate(996, 66)">
+    <rect x="0" y="0" width="152" height="188" rx="14" fill="#0A0F1D" stroke="#334155" stroke-width="1.2" />
+    <circle cx="18" cy="18" r="4" fill="#EF4444" fill-opacity="0.8" />
+    <circle cx="32" cy="18" r="4" fill="#F59E0B" fill-opacity="0.8" />
+    <circle cx="46" cy="18" r="4" fill="#10B981" fill-opacity="0.8" />
+    <line x1="0" y1="32" x2="152" y2="32" stroke="#1E293B" stroke-width="1" />
+    <text x="14" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748B">$ pbpaste |</text>
+    <text x="14" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#38BDF8">  cliphelper-clean</text>
+    <text x="14" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#A5B4FC">  --strip-urls</text>
+    <text x="14" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#34D399">  --redact</text>
+    <line x1="14" y1="126" x2="138" y2="126" stroke="#1E293B" stroke-width="1" />
+    <text x="14" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">✓ 0 watermarks</text>
+    <text x="14" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#34D399">✓ secrets masked</text>
+  </g>
+</svg>

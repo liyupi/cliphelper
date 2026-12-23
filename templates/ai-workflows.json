@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0",
+  "id": "ai-workflows-pack",
+  "name": "AI Prompt Engineers & LLM Workflows Pack",
+  "nameZh": "AI 提示词与大模型工作流包",
+  "description": "Dynamic prompt templates with {{clipboard}} and {{input:Topic}} variables plus the flagship AI Watermark Auto-Clean pipeline preset.",
+  "descriptionZh": "支持 {{clipboard}} 与 {{input:Topic}} 变量的提示词模板，以及 AI 隐形水印自动净化流水线预设。",
+  "category": "ai-workflows",
+  "author": "ClipHelper Community",
+  "license": "MIT",
+  "smartRules": [
+    {
+      "id": "ai-rule-watermark-detect",
+      "name": "Auto-clean AI Watermarked Text",
+      "nameZh": "自动净化含 AI 隐形水印的文本",
+      "description": "Detects hidden ChatGPT/Claude Unicode characters (U+200B, U+202F, U+FEFF, U+2060) and cleans them automatically.",
+      "targetPinboard": "AI Outputs",
+      "pinboardColor": "#8B5CF6",
+      "match": {
+        "type": "regex",
+        "pattern": "[\\u200B\\u200C\\u200D\\u2060\\uFEFF\\u202F\\u202A-\\u202E\\u2066-\\u2069]",
+        "flags": ""
+      },
+      "tags": ["ai", "cleaned"],
+      "actions": ["clean_ai_watermarks"]
+    },
+    {
+      "id": "ai-rule-prompt-library",
+      "name": "Auto-collect System Prompts",
+      "nameZh": "自动收集系统提示词",
+      "description": "Collects structured prompt snippets using XML role/instruction tags.",
+      "targetPinboard": "Prompts",
+      "pinboardColor": "#14B8A6",
+      "match": {
+        "type": "regex",
+        "pattern": "<(?:system|role|instructions|context|constraints)>",
+        "flags": "i"
+      },
+      "tags": ["prompt", "llm"]
+    }
+  ],
+  "snippets": [
+    {
+      "id": "ai-prompt-code-review",
+      "title": "Senior Engineer Code Review Prompt",
+      "titleZh": "资深工程师代码审查提示词",
+      "trigger": ";aireview",
+      "content": "Review the following code for {{input:Topic|correctness, security, and edge cases}}.\nList only concrete issues ranked by severity (Critical / High / Medium) with minimal patch diffs. Skip stylistic nitpicks.\n\n```\n{{clipboard}}\n```",
+      "variables": ["input:Topic", "clipboard"],
+      "tags": ["ai", "code-review"]
+    },
+    {
+      "id": "ai-prompt-root-cause",
+      "title": "Root-Cause Debugging Prompt",
+      "titleZh": "根因排障调试提示词",
+      "trigger": ";aidebug",
+      "content": "Diagnose the root cause of this error in {{input:Topic|Node.js / TypeScript}}.\n1. State the exact failure mechanism in 2 sentences.\n2. Give the minimal safe fix.\n3. Suggest one regression test.\n\nError / Logs:\n```\n{{clipboard}}\n```",
+      "variables": ["input:Topic", "clipboard"],
+      "tags": ["ai", "debugging"]
+    },
+    {
+      "id": "ai-prompt-spec-writer",
+      "title": "RFC / Technical Spec Outliner",
+      "titleZh": "技术方案 RFC 大纲生成器",
+      "trigger": ";aispec",
+      "content": "Draft a concise engineering RFC for: {{input:Topic}}.\nInclude: Problem Statement, Non-Goals, Proposed Architecture, Data Model, Failure Modes, and Rollout Plan.\n\nReference notes:\n{{clipboard}}",
+      "variables": ["input:Topic", "clipboard"],
+      "tags": ["ai", "architecture"]
+    },
+    {
+      "id": "ai-prompt-bilingual-polish",
+      "title": "Technical EN <-> ZH Precision Translator",
+      "titleZh": "技术文档中英精准润色翻译",
+      "trigger": ";aitrans",
+      "content": "Translate the text below into idiomatic {{input:TargetLanguage|English}} for software engineers. Preserve all code identifiers, CLI flags, and Markdown formatting verbatim. Avoid marketing clichés.\n\n{{clipboard}}",
+      "variables": ["input:TargetLanguage", "clipboard"],
+      "tags": ["ai", "translation"]
+    },
+    {
+      "id": "ai-prompt-pr-description",
+      "title": "PR Summary from Git Diff",
+      "titleZh": "根据 Git Diff 生成 PR 描述",
+      "trigger": ";aipr",
+      "content": "Write a crisp Pull Request description from this diff focusing on {{input:Topic|user impact and risk}}.\nFormat:\n- Summary (3 bullets max)\n- Testing Performed\n- Breaking Changes / Rollback Notes\n\n```diff\n{{clipboard}}\n```",
+      "variables": ["input:Topic", "clipboard"],
+      "tags": ["ai", "git", "pr"]
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "ai-watermark-auto-clean",
+      "name": "AI Watermark Auto-Clean",
+      "nameZh": "AI 隐形水印一键净化",
+      "description": "Strips U+200B/U+202F/U+FEFF watermarks, bidi overrides, smart dashes/quotes, and URL tracking params.",
+      "triggerShortcut": "CmdOrCtrl+Shift+K",
+      "steps": [
+        { "op": "remove_invisible_watermarks" },
+        { "op": "remove_bidi_overrides" },
+        { "op": "normalize_whitespace" },
+        { "op": "normalize_dashes" },
+        { "op": "normalize_quotes" },
+        { "op": "strip_url_trackers" },
+        { "op": "trim_trailing_whitespace" }
+      ]
+    },
+    {
+      "id": "ai-safe-prompt-preflight",
+      "name": "Safe Prompt Pre-Flight (Clean + Redact)",
+      "nameZh": "发送大模型前安全脱敏预处理",
+      "description": "Redacts API keys, JWTs, DB passwords, and PEM keys before pasting clipboard content into any AI chat.",
+      "triggerShortcut": "CmdOrCtrl+Shift+P",
+      "steps": [
+        { "op": "remove_invisible_watermarks" },
+        { "op": "remove_bidi_overrides" },
+        { "op": "redact_secrets" }
+      ]
+    }
+  ]
+}

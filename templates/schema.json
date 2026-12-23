@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jianqiezhushou.com/schemas/cliphelper-template-pack.v1.json",
+  "title": "ClipHelper 2.0 Template & Smart Pinboard Pack",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "nameZh",
+    "description",
+    "descriptionZh",
+    "category",
+    "author",
+    "license",
+    "smartRules",
+    "snippets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "nameZh": {
+      "type": "string",
+      "minLength": 2
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "descriptionZh": {
+      "type": "string",
+      "minLength": 6
+    },
+    "category": {
+      "type": "string",
+      "enum": ["developers", "designers", "ai-workflows", "office", "indie-hackers"]
+    },
+    "author": {
+      "type": "string",
+      "minLength": 2
+    },
+    "license": {
+      "type": "string",
+      "const": "MIT"
+    },
+    "smartRules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "nameZh", "targetPinboard", "match"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 2 },
+          "nameZh": { "type": "string", "minLength": 2 },
+          "description": { "type": "string" },
+          "targetPinboard": { "type": "string", "minLength": 1 },
+          "pinboardColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+          "match": {
+            "type": "object",
+            "required": ["type", "pattern"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "enum": ["regex", "contains", "contentType"] },
+              "pattern": { "type": "string", "minLength": 1 },
+              "flags": { "type": "string", "pattern": "^[gimsuy]*$" },
+              "sourceApps": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "auto_pin",
+                "strip_url_trackers",
+                "clean_ai_watermarks",
+                "redact_secrets",
+                "format_json",
+                "extract_color_swatch"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "snippets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "titleZh", "trigger", "content"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 2 },
+          "titleZh": { "type": "string", "minLength": 2 },
+          "trigger": { "type": "string", "pattern": "^[;:/!][a-z0-9._-]+$" },
+          "content": { "type": "string", "minLength": 1 },
+          "variables": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "tags": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "pipelines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "nameZh", "steps"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 2 },
+          "nameZh": { "type": "string", "minLength": 2 },
+          "description": { "type": "string" },
+          "triggerShortcut": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["op"],
+              "additionalProperties": false,
+              "properties": {
+                "op": {
+                  "type": "string",
+                  "enum": [
+                    "remove_invisible_watermarks",
+                    "remove_bidi_overrides",
+                    "normalize_whitespace",
+                    "normalize_dashes",
+                    "normalize_quotes",
+                    "strip_url_trackers",
+                    "strip_markdown",
+                    "redact_secrets",
+                    "trim_trailing_whitespace"
+                  ]
+                },
+                "options": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

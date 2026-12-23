@@ -1,0 +1,48 @@
+{
+  "name": "@cliphelper/ai-text-cleaner",
+  "version": "0.1.0",
+  "description": "Zero-dependency library & CLI to detect and strip AI Unicode watermarks (U+200B, U+202F, U+FEFF), bidi overrides, smart typography, 45+ URL tracking parameters, and leaked secrets.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "bin": {
+    "cliphelper-clean": "./bin/cli.mjs",
+    "ai-text-cleaner": "./bin/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/cleaner.test.mjs"
+  },
+  "keywords": [
+    "clipboard",
+    "ai-watermark",
+    "zero-width",
+    "unicode-cleaner",
+    "url-cleaner",
+    "utm-stripper",
+    "secret-redaction",
+    "chatgpt",
+    "claude",
+    "cliphelper"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/liyupi/cliphelper.git",
+    "directory": "packages/ai-text-cleaner"
+  },
+  "homepage": "https://jianqiezhushou.com/en/tools/invisible-character-remover?utm_source=npm&utm_medium=package&utm_campaign=ai-text-cleaner"
+}

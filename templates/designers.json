@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "1.0",
+  "id": "designers-pack",
+  "name": "Designers & UI Systems Pack",
+  "nameZh": "设计师与 UI 系统效率包",
+  "description": "Auto-collect HEX, RGB, HSL, and OKLCH color tokens and Figma links, plus Tailwind CSS and design handoff templates.",
+  "descriptionZh": "自动收集 HEX / RGB / HSL / OKLCH 色值与 Figma 链接，内置 Tailwind CSS 与设计走查模板。",
+  "category": "designers",
+  "author": "ClipHelper Community",
+  "license": "MIT",
+  "smartRules": [
+    {
+      "id": "design-rule-hex-colors",
+      "name": "Auto-collect HEX Colors",
+      "nameZh": "自动收集 HEX 色值",
+      "description": "Detects 3-, 4-, 6-, or 8-digit HEX colors and builds a visual swatch Pinboard.",
+      "targetPinboard": "Colors",
+      "pinboardColor": "#EC4899",
+      "match": {
+        "type": "regex",
+        "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+        "flags": ""
+      },
+      "tags": ["color", "hex"],
+      "actions": ["extract_color_swatch"]
+    },
+    {
+      "id": "design-rule-oklch-css-colors",
+      "name": "Auto-collect OKLCH / HSL / RGB Colors",
+      "nameZh": "自动收集 OKLCH / HSL / RGB 色值",
+      "description": "Matches modern CSS color functions including oklch(), oklab(), hsl(), and rgb().",
+      "targetPinboard": "Colors",
+      "pinboardColor": "#F43F5E",
+      "match": {
+        "type": "regex",
+        "pattern": "^(?:oklch|oklab|hsl|hsla|rgb|rgba)\\([^\\)]{4,64}\\)$",
+        "flags": "i"
+      },
+      "tags": ["color", "oklch", "css"],
+      "actions": ["extract_color_swatch"]
+    },
+    {
+      "id": "design-rule-figma-links",
+      "name": "Auto-collect Figma Designs",
+      "nameZh": "自动收集 Figma 设计稿链接",
+      "description": "Collects Figma file/frame links and cleans share noise parameters.",
+      "targetPinboard": "Figma",
+      "pinboardColor": "#A855F7",
+      "match": {
+        "type": "regex",
+        "pattern": "^https?:\\/\\/(?:www\\.)?figma\\.com\\/(?:file|design|proto|board)\\/",
+        "flags": "i"
+      },
+      "tags": ["figma", "design"],
+      "actions": ["strip_url_trackers"]
+    },
+    {
+      "id": "design-rule-svg-icons",
+      "name": "Auto-collect Inline SVG Icons",
+      "nameZh": "自动收集内联 SVG 图标",
+      "targetPinboard": "SVG Assets",
+      "pinboardColor": "#F59E0B",
+      "match": {
+        "type": "regex",
+        "pattern": "^\\s*<svg[\\s\\S]*<\\/svg>\\s*$",
+        "flags": "i"
+      },
+      "tags": ["svg", "icons"]
+    }
+  ],
+  "snippets": [
+    {
+      "id": "design-tw-theme-token",
+      "title": "Tailwind v4 @theme Color Token",
+      "titleZh": "Tailwind v4 主题色变量模板",
+      "trigger": ";twcolor",
+      "content": "@theme {\n  --color-{{input:TokenName|brand-500}}: {{clipboard}};\n}",
+      "variables": ["input:TokenName", "clipboard"],
+      "tags": ["tailwind", "css", "tokens"]
+    },
+    {
+      "id": "design-tw-focus-ring",
+      "title": "Accessible Tailwind Focus Ring Utility",
+      "titleZh": "无障碍 Tailwind 聚焦轮廓样式",
+      "trigger": ";twfocus",
+      "content": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950",
+      "tags": ["tailwind", "a11y"]
+    },
+    {
+      "id": "design-css-fluid-type",
+      "title": "Fluid Typography CSS clamp()",
+      "titleZh": "响应式流体字号 clamp() 模板",
+      "trigger": ";clamp",
+      "content": "font-size: clamp({{input:MinRem|1.25}}rem, {{input:PreferredVw|2.2vw + 0.75rem}}, {{input:MaxRem|2.5}}rem);",
+      "variables": ["input:MinRem", "input:PreferredVw", "input:MaxRem"],
+      "tags": ["css", "typography"]
+    },
+    {
+      "id": "design-figma-handoff-note",
+      "title": "Figma Dev Handoff Checklist",
+      "titleZh": "Figma 开发交付检查单",
+      "trigger": ";handoff",
+      "content": "## Design Handoff: {{input:ComponentName}}\n- Figma Frame: {{clipboard}}\n- States covered: Default / Hover / Focus-Visible / Disabled / Loading\n- Color tokens: Light + Dark (WCAG AA >= 4.5:1)\n- Responsive breakpoints: 375px / 768px / 1280px",
+      "variables": ["input:ComponentName", "clipboard"],
+      "tags": ["figma", "handoff"]
+    },
+    {
+      "id": "design-tw-glass-card",
+      "title": "Tailwind Subtle Glass Surface Card",
+      "titleZh": "Tailwind 精致磨砂卡片样式",
+      "trigger": ";twglass",
+      "content": "rounded-2xl border border-white/10 bg-slate-900/70 backdrop-blur-md shadow-xl shadow-black/20",
+      "tags": ["tailwind", "ui"]
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "design-clean-figma-copy",
+      "name": "Clean Figma Copy for Code",
+      "nameZh": "净化 Figma 文案用于代码",
+      "description": "Replaces Figma non-breaking spaces, invisible characters, and smart quotes with clean ASCII.",
+      "steps": [
+        { "op": "remove_invisible_watermarks" },
+        { "op": "normalize_whitespace" },
+        { "op": "normalize_quotes" },
+        { "op": "normalize_dashes" }
+      ]
+    }
+  ]
+}
