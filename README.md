@@ -1,150 +1,134 @@
-<p align="center">
-  <a href="https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=hero">
-    <img src="./assets/hero-en.png" alt="ClipHelper — Cross-Platform Clipboard Manager, Offline OCR, AI Watermark Cleaner, Local MCP Server & Agent Skills (macOS / Windows / Linux)" width="100%" />
-  </a>
-</p>
-
 <h1 align="center">ClipHelper — Cross-Platform Clipboard Manager, Local MCP Server, AI Watermark Cleaner &amp; Agent Skills</h1>
 
 <p align="center">
-  <b>Local-first Rust + Tauri v2 clipboard manager for macOS, Windows, and Linux — paired with a zero-dependency MIT open-source toolkit for Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, and Antigravity.</b><br>
-  Visual Shelf &amp; 5-Edge Docking · Offline Screenshot OCR · 76 Text Transforms · LAN P2P / WebDAV / Mobile Web E2EE Sync · Auto Secret Redaction.
+  Copy once and paste anything in a split second across macOS, Windows, Linux, and your phone browser.<br>
+  Built with native Rust and Tauri v2, paired with a zero-dependency MIT open-source toolkit for Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, and Antigravity.
 </p>
 
 <p align="center">
-  <a href="https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-site"><img src="https://img.shields.io/badge/🌐_Website-jianqiezhushou.com-635BFF?style=for-the-badge" alt="Official Website" /></a>
-  <a href="https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-dl"><img src="https://img.shields.io/badge/⬇️_Download-Mac_%7C_Win_%7C_Linux-0F172A?style=for-the-badge" alt="Download Desktop App" /></a>
-  <a href="https://jianqiezhushou.com/en/tools?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-tools"><img src="https://img.shields.io/badge/🛠️_7_Free_Web_Tools-Zero_Upload-10B981?style=for-the-badge" alt="7 Free Client-Side Web Tools" /></a>
+  <a href="https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-site"><img src="https://img.shields.io/badge/Website-jianqiezhushou.com-635BFF?style=for-the-badge" alt="Official Website" /></a>
+  <a href="https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-dl"><img src="https://img.shields.io/badge/Download-Mac_%7C_Win_%7C_Linux-0F172A?style=for-the-badge" alt="Download ClipHelper Desktop" /></a>
+  <a href="https://jianqiezhushou.com/en/tools?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-tools"><img src="https://img.shields.io/badge/7_Free_Web_Tools-Browser_Only-10B981?style=for-the-badge" alt="7 Free Client-Side Web Tools" /></a>
   <a href="https://github.com/liyupi/cliphelper"><img src="https://img.shields.io/github/stars/liyupi/cliphelper?style=for-the-badge&logo=github&color=F59E0B" alt="GitHub Stars" /></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-6366F1?style=flat-square" alt="MIT License" />
-  <img src="https://img.shields.io/badge/node-%3E%3D22.5-34D399?style=flat-square&logo=node.js&logoColor=white" alt="Node 22+" />
-  <img src="https://img.shields.io/badge/runtime_deps-0-38BDF8?style=flat-square" alt="Zero Runtime Dependencies" />
-  <img src="https://img.shields.io/badge/Agent_Skills-3_Ready_to_Install-A78BFA?style=flat-square" alt="3 AI Agent Skills" />
-  <img src="https://img.shields.io/badge/MCP-Read--Only_%2B_Secret_Redaction-EC4899?style=flat-square" alt="Local MCP Server" />
 </p>
 
 <p align="center">
   <strong>English</strong> &nbsp;·&nbsp;
   <a href="./README.zh-CN.md"><b>简体中文</b></a> &nbsp;·&nbsp;
-  <a href="#visual-tour--see-cliphelper-20-in-action">Visual Tour</a> &nbsp;·&nbsp;
-  <a href="#1-local-mcp-server-cliphelpermcp-server">Local MCP Server</a> &nbsp;·&nbsp;
-  <a href="#2-ai-agent-skills-skills">3 Agent Skills</a> &nbsp;·&nbsp;
-  <a href="#3-ai-text--watermark-cleaner-cliphelperai-text-cleaner">AI Watermark Cleaner</a> &nbsp;·&nbsp;
-  <a href="https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper">Mobile Cloud Clipboard</a>
+  <a href="#meet-cliphelper-20">Product Tour</a> &nbsp;·&nbsp;
+  <a href="#connect-your-clipboard-to-ai-coding-agents-via-local-mcp">Local MCP Server</a> &nbsp;·&nbsp;
+  <a href="#install-3-ai-agent-skills-in-one-command">3 Agent Skills</a> &nbsp;·&nbsp;
+  <a href="#clean-hidden-ai-watermarks-and-tracking-links-locally">AI Watermark Cleaner</a> &nbsp;·&nbsp;
+  <a href="https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper">Mobile Web Clipboard</a>
 </p>
 
----
+<p align="center">
+  <a href="https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=hero">
+    <img src="./assets/hero-en.png" alt="ClipHelper 2.0 — Cross-Platform Clipboard Manager with Offline OCR, AI Watermark Cleaner, and End-to-End Encrypted Sync" width="100%" />
+  </a>
+</p>
 
-**`liyupi/cliphelper`** is the MIT-licensed open-source companion toolkit for **[ClipHelper (剪切助手 2.0)](https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — an ultra-lightweight (~18 MB native Rust + Tauri v2), local-first, cross-platform clipboard manager for **macOS, Windows, and Linux**.
+## Why We Built ClipHelper and Open-Sourced Its Ecosystem
 
-Every package in this repository ships with **zero runtime dependencies**, runs directly on **Node.js 22+** with no `npm install` or C++ build toolchains, and works standalone or seamlessly paired with ClipHelper 2.0:
+Most clipboard managers force you into an uncomfortable trade-off. Polished Mac apps lock you inside Apple hardware and charge recurring subscriptions just to keep your history synced, while classic Windows utilities feel dated and leave out modern AI workflows. At the same time, developers now copy stack traces, SQL queries, design tokens, and LLM responses hundreds of times a day, only to run into hidden Unicode watermarks (`U+202F`, `U+200B`) or accidentally paste an API key straight into an AI chat window.
 
-1. **[`@cliphelper/mcp-server`](./packages/mcp-server/)** — Local **Model Context Protocol (MCP)** server connecting your clipboard history, screenshot OCR text, and Pinboards to **Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, and Antigravity**, backed by read-only SQLite access, locked-Pinboard SQL isolation, and **automatic secret redaction**.
-2. **[AI Agent Skills (`skills/`)](./skills/README.md)** — Three open-standard `SKILL.md` skills (`cliphelper-mcp`, `ai-text-hygiene`, `clipboard-workflow-architect`) installable in one command via `npx skills add liyupi/cliphelper`.
-3. **[`@cliphelper/ai-text-cleaner`](./packages/ai-text-cleaner/)** — Standalone CLI & ESM/TypeScript library that detects and strips hidden ChatGPT/Claude Unicode watermarks (`U+200B`, `U+202F`, `U+FEFF`), Trojan Source bidi overrides (`U+202A`–`U+202E`, `U+2066`–`U+2069`), smart typography, **45+ URL tracking params**, and leaked credentials.
-4. **[Curated Smart Pinboard & Snippet Packs (`templates/`)](./templates/)** — Community JSON rule packs and dynamic `{{date}}` / `{{time}}` / `{{uuid}}` / `{{clipboard}}` / `{{input:...}}` templates for Developers, Designers, AI Prompt Engineers, and Bilingual Office workflows.
+We rebuilt **[ClipHelper 2.0 (剪切助手)](https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** from the ground up in Rust and Tauri v2 (~18 MB native installer) so it runs smoothly across macOS, Windows, and Linux while keeping every clip local-first. Alongside the desktop app, we released this MIT-licensed repository (`liyupi/cliphelper`) so anyone can inspect, audit, and run the entire AI and text-hygiene toolkit with zero third-party runtime dependencies on Node.js 22.
 
----
+Everything inside this repository works standalone right after cloning, without `npm install` or C++ native builds, and pairs seamlessly with ClipHelper 2.0 when you install the desktop app. You get a read-only local MCP server with automatic credential redaction, three open-standard `SKILL.md` Agent Skills, a standalone AI invisible watermark and URL tracker cleaner, and four curated Smart Pinboard and snippet template packs.
 
-## Visual Tour — See ClipHelper 2.0 in Action
+## Meet ClipHelper 2.0
 
-> **Native speed, refined craft**: ClipHelper 2.0 automatically recognizes text, screenshots, links, syntax-highlighted code, HEX/OKLCH color swatches, files, and dynamic templates with real source-app icons and instant keyboard pasting.
+Every time you copy a paragraph, a screenshot, a link, a block of code, or a Figma color swatch, ClipHelper automatically recognizes its type and attaches the real icon of the application it came from. Pressing your global shortcut brings up a clean visual shelf so you can spot the exact item you need and paste it back without breaking your flow.
+
+<p align="center">
+  <img src="./assets/screenshots/shelf-dark.png" alt="ClipHelper 2.0 Visual Shelf Gallery in Dark Mode showing text, OCR screenshot, link, syntax-highlighted code, and OKLCH color swatch cards" width="100%" />
+</p>
+
+If you prefer keeping both hands on the keyboard, you can switch effortlessly to the centered Cursor 1–9 quick list, top shelf, or left and right side drawers. When your history grows into thousands of entries, clicking the search bar opens a zero-occlusion filter panel beside your cards so you can narrow down results by content type, time range (including the last 30 days), or source app without covering a single preview.
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=gallery-shelf"><img src="./assets/screenshots/shelf-dark.png" width="100%" alt="ClipHelper 2.0 Visual Shelf Gallery (Dark Mode) — Text, OCR Screenshot, Link, Code, Color Swatch" /></a><br>
-<b>Visual Shelf Gallery &amp; 8 Rich Card Formats</b><br>
-<sub>Real source-app icons, syntax-highlighted code, OKLCH color swatches, and 1-click AI watermark detection in dark &amp; light themes.</sub>
+  <img src="./assets/screenshots/cursor-mode.png" width="100%" alt="ClipHelper 2.0 Cursor 1 to 9 Quick Menu with live preview" /><br>
+  <sub><b>Cursor 1–9 Quick Menu</b> — Summon right where you type, preview full text on the right, and press a single number key to paste immediately.</sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://jianqiezhushou.com/en/tools/image-to-text?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=gallery-ocr"><img src="./assets/screenshots/quicklook-ocr.png" width="100%" alt="ClipHelper 2.0 Spacebar Quick Look with Offline Screenshot OCR & AI Quick Actions" /></a><br>
-<b>Spacebar Quick Look, Offline OCR &amp; AI Actions</b><br>
-<sub>Inspect high-DPI screenshots offline, extract English/Chinese text with zero cloud upload, or run AI Translate / Summarize / Explain Error.</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://jianqiezhushou.com/en/docs/shortcuts-and-paste-stack?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=gallery-filter"><img src="./assets/screenshots/search-filter.png" width="100%" alt="ClipHelper 2.0 Zero-Occlusion Search & Filter Panel (Light Mode)" /></a><br>
-<b>Instant Search, Zero-Occlusion Filter &amp; Paste Stack</b><br>
-<sub>Filter by content type, time range (Today / 7d / 30d), and source app without covering your cards; sequential Paste Stack auto-sends Tab/Enter.</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=gallery-sync"><img src="./assets/screenshots/sync-and-mcp.png" width="100%" alt="ClipHelper 2.0 Cross-Platform Sync Engine, Mobile Web Cloud Clipboard & Local AI MCP" /></a><br>
-<b>LAN P2P, iCloud, WebDAV, Mobile Web <code>/cloud</code> &amp; Local MCP</b><br>
-<sub>Sync across macOS, Windows, Linux, and any mobile browser with client-side Argon2id + AES-256-GCM encryption and 1-toggle AI MCP access.</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://jianqiezhushou.com/en/docs/security-and-encryption?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=gallery-privacy"><img src="./assets/screenshots/privacy-vault.png" width="100%" alt="ClipHelper 2.0 Privacy Guard, Password Manager Exclusion & Local Encrypted Vault" /></a><br>
-<b>Auto Password-Manager Skip &amp; Local Encrypted Vault</b><br>
-<sub>Automatically skips 1Password, Bitwarden, KeePassXC, and Keychain Access; auto-blurs on screen share; 24-char recovery key for Vault.</sub>
-</td>
-<td width="50%" valign="top">
-<a href="https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=gallery-light"><img src="./assets/screenshots/shelf-light.png" width="100%" alt="ClipHelper 2.0 Visual Shelf Gallery (Light Mode)" /></a><br>
-<b>Crisp Light Mode &amp; 5-Way Window Docking</b><br>
-<sub>Switch seamlessly between Bottom Shelf, Top Shelf, Left/Right Side Drawers, and Cursor 1–9 quick menu on any monitor.</sub>
+  <img src="./assets/screenshots/search-filter.png" width="100%" alt="ClipHelper 2.0 Instant Search and Zero-Occlusion Filter Panel" /><br>
+  <sub><b>Zero-Occlusion Search &amp; Filters</b> — Filter by format, time range, and source application while keeping your card gallery completely unobstructed.</sub>
 </td>
 </tr>
 </table>
 
----
+Screenshots become searchable text the moment you press the spacebar. Quick Look enlarges high-DPI captures offline, extracts English and Chinese text locally with zero cloud upload, and gives you one-click access to AI Quick Actions (Translate, Summarize, Explain Error, and Extract Table), 76 local text transforms, and sequential Paste Stack for rapid form filling.
 
-## Architecture
+<table>
+<tr>
+<td width="50%" valign="top">
+  <img src="./assets/screenshots/quicklook-ocr.png" width="100%" alt="ClipHelper 2.0 Spacebar Quick Look with Offline Screenshot OCR and AI Quick Actions" /><br>
+  <sub><b>Spacebar Quick Look &amp; Offline OCR</b> — Zoom screenshots, extract text completely offline, and trigger AI actions or text cleanup from one compact toolbar.</sub>
+</td>
+<td width="50%" valign="top">
+  <img src="./assets/screenshots/settings-appearance.png" width="100%" alt="ClipHelper 2.0 Appearance, 5-Way Window Docking, and Custom Sound Effects" /><br>
+  <sub><b>5-Way Docking, Dual Themes &amp; Sound Effects</b> — Pick Light, Dark, or System appearance, dock on any screen edge, and customize copy/paste feedback sounds.</sub>
+</td>
+</tr>
+</table>
 
-```mermaid
-flowchart LR
-  subgraph OS["Local Machine (100% Offline)"]
-    App["ClipHelper 2.0 Desktop\n(Rust + Tauri v2 · macOS / Win / Linux)"]
-    DB[("Local SQLite DB\nclip_items + pinboards\n(is_locked = 1 isolated)")]
-    App -->|writes history, OCR & Smart Pinboards| DB
-    MCP["@cliphelper/mcp-server\n(Node 22 built-in node:sqlite\nreadOnly: true)"]
-    Cleaner["@cliphelper/ai-text-cleaner\n(Watermark Stripper +\nSecret Redactor)"]
-    DB -->|read-only query\nskips locked pinboards| MCP
-    MCP -->|every clip scrubbed| Cleaner
-  end
+Privacy stays on by default rather than buried behind settings. ClipHelper automatically skips password managers like 1Password, Bitwarden, KeePassXC, and Keychain Access, blurs sensitive previews whenever a screen-sharing or recording app is active, and stores confidential clips inside a local Argon2id + AES-256-GCM Private Vault protected by a 24-character recovery key.
 
-  subgraph Clients["AI Coding Agents (MCP + SKILL.md)"]
-    Claude["Claude Code"]
-    Cursor["Cursor"]
-    Codex["Codex CLI"]
-    Windsurf["Windsurf"]
-    DeepSeek["DeepSeek Harness"]
-    Antigravity["Antigravity"]
-  end
+<table>
+<tr>
+<td width="50%" valign="top">
+  <img src="./assets/screenshots/privacy-vault.png" width="100%" alt="ClipHelper 2.0 Privacy Rules, Password Manager Exclusion, and Smart Pinboard Rules" /><br>
+  <sub><b>Password Exclusion &amp; Screen-Share Guard</b> — Built-in protection for popular password managers, automatic sensitive-item expiry, and regex Smart Pinboard rules.</sub>
+</td>
+<td width="50%" valign="top">
+  <img src="./assets/screenshots/locked-vault.png" width="100%" alt="ClipHelper 2.0 Locked Private Vault Overlay" /><br>
+  <sub><b>Isolated Private Vault</b> — Locked items stay concealed behind a frosted veil and are excluded at the SQL level from both global search and AI MCP queries.</sub>
+</td>
+</tr>
+</table>
 
-  Cleaner -->|redacted JSON results| Clients
-  Skills["skills/ (3 Agent Skills)"] -.->|playbook & guardrails| Clients
-  App -.->|optional E2EE AES-256-GCM| Sync["LAN P2P / WebDAV / Mobile /cloud"]
-```
+## Sync Seamlessly Across Computers and Phone Browsers
 
----
+Working across a MacBook at the office, a Windows desktop at home, and an iPhone or Android phone on the go should not force you to hand plaintext clipboard history to a third-party cloud. ClipHelper encrypts synced items directly on your device using Argon2id key derivation and AES-256-GCM before anything leaves your machine, so even when you choose cloud sync, the server only ever stores opaque ciphertext.
 
-## 1. Local MCP Server (`@cliphelper/mcp-server`)
+<p align="center">
+  <img src="./assets/illustrations/cross-device-sync.jpg" alt="ClipHelper Zero-Knowledge Cross-Device Sync across macOS, Windows, Linux, and Mobile Web /cloud via LAN P2P, iCloud, WebDAV, and E2EE Cloud" width="100%" />
+</p>
 
-Give Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, or Antigravity instant access to stack traces, SQL queries, screenshot OCR text, design tokens, and docs you just copied — **without ever leaking API keys or locked vault items**.
+You can choose whichever sync transport fits your setup best directly inside the Sync Center. Free LAN P2P transfers large files directly over Wi-Fi with a 4-digit pairing code, Apple iCloud keeps Mac devices aligned without an account, Bring-Your-Own WebDAV connects to Nutstore, Synology NAS, or Nextcloud, and our 500 MB lightweight E2EE Cloud Sync lets you scan a QR code on your phone browser to open [`/cloud`](https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) and copy or send items right back to your desktop.
 
-### Exposed MCP Tools
+<p align="center">
+  <img src="./assets/screenshots/sync-and-mcp.png" alt="ClipHelper 2.0 Sync Center showing LAN P2P, Apple iCloud, WebDAV, Pro E2EE Cloud Sync, Mobile Web QR, and Local MCP switch" width="88%" />
+</p>
 
-| Tool | What It Does | Built-In Safety Guardrail |
+## Connect Your Clipboard to AI Coding Agents via Local MCP
+
+When you copy a terminal stack trace, a database error, or a screenshot during a coding session, switching windows just to paste context into your AI assistant slows everything down. Our open-source [`@cliphelper/mcp-server`](./packages/mcp-server/) bridges that gap safely over local stdio using Node.js 22's built-in `node:sqlite` module in strict read-only mode.
+
+<p align="center">
+  <img src="./assets/illustrations/architecture-mcp.jpg" alt="ClipHelper Local MCP and Zero-Leak Privacy Architecture connecting Local SQLite DB through Read-Only MCP Server and Auto Secret Redaction to Claude Code, Cursor, Codex CLI, Windsurf, and Antigravity" width="100%" />
+</p>
+
+Every query automatically excludes locked vault entries and sensitive flags inside SQL before any data enters JavaScript memory, and every returned snippet passes through our deterministic secret redactor to mask OpenAI, Anthropic, AWS, Stripe, GitHub, Slack, JWT, and PEM private keys. Because the server makes zero network calls and installs zero third-party packages, you can audit the entire codebase in minutes.
+
+| Exposed MCP Tool | What It Enables for Your AI Agent | Built-In Safety Guardrail |
 | --- | --- | --- |
-| `search_clipboard` | Search by keyword, type (`code`, `link`, `color`, `text`), screenshot OCR text, or Pinboard | Excludes `is_locked=1` / `is_sensitive=1` / `is_secret=1` in SQL; auto-redacts secrets |
-| `get_recent_clips` | Return the latest `N` clipboard entries | Read-only SQLite; auto-redacts OpenAI, AWS, Stripe, GitHub, JWT & PEM keys |
-| `list_pinboards` | List unlocked Pinboards and accessible clip counts | Locked & deleted Pinboards never listed |
-| `clean_ai_text` | Strip AI Unicode watermarks, bidi overrides, smart dashes, and URL trackers | Pure local deterministic transform |
-| `redact_secrets` | Mask leaked keys/tokens in arbitrary text before sending to an LLM | Zero telemetry; regex rules auditable in source |
+| `search_clipboard` | Search copied history by keyword, content type, screenshot OCR text, or Pinboard | Excludes `is_locked=1`, `is_sensitive=1`, and `is_secret=1` in SQL with automatic secret redaction |
+| `get_recent_clips` | Fetch the most recent `N` clipboard entries for immediate debugging context | Opens SQLite in strict `readOnly: true` mode and scrubs API keys, tokens, and PEM blocks |
+| `list_pinboards` | Discover available unlocked Pinboards and entry counts | Never exposes locked or deleted Pinboards |
+| `clean_ai_text` | Strip hidden Unicode watermarks, bidi spoofing characters, smart quotes, and URL trackers | Pure local deterministic transform with zero external requests |
+| `redact_secrets` | Scan and mask leaked credentials in arbitrary text before sending it to an LLM | Transparent regex rules fully auditable inside this repository |
 
-### 30-Second Setup (Node 22+, Zero `npm install`)
+Getting started takes about thirty seconds on Node.js 22.5 or newer without running `npm install`. Clone this repository locally and point your AI client to the bundled executable.
 
 ```bash
 git clone https://github.com/liyupi/cliphelper.git
 ```
 
-**Cursor** (`~/.cursor/mcp.json`):
+For **Cursor**, add the following entry to `~/.cursor/mcp.json`:
+
 ```json
 {
   "mcpServers": {
@@ -159,27 +143,25 @@ git clone https://github.com/liyupi/cliphelper.git
 }
 ```
 
-**Claude Code**:
+For **Claude Code**, register the server in a single shell command:
+
 ```bash
 claude mcp add cliphelper -- \
   node --no-warnings=ExperimentalWarning \
   /ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs
 ```
 
-> Full configs for **Codex CLI**, **Windsurf**, **DeepSeek Harness**, **Antigravity**, custom `CLIPHELPER_DB_PATH`, legacy v1 (`~/.clipboard/db.sqlite`), and JSON fixtures: see [docs/en/mcp-setup.md](./docs/en/mcp-setup.md) or [`skills/cliphelper-mcp/references/client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md).
+Detailed configurations for **Codex CLI**, **Windsurf**, **DeepSeek Harness**, **Antigravity**, custom `CLIPHELPER_DB_PATH` overrides, and legacy v1 SQLite databases live in [docs/en/mcp-setup.md](./docs/en/mcp-setup.md) and [`skills/cliphelper-mcp/references/client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md).
 
----
+## Install 3 AI Agent Skills in One Command
 
-## 2. AI Agent Skills (`skills/`)
-
-Install all 3 open-standard `SKILL.md` Agent Skills in a single line — compatible out of the box with **Claude Code**, **Cursor**, **Codex**, **Windsurf**, **DeepSeek Harness**, and **Antigravity**:
+Connecting an MCP tool gives your AI assistant raw capability, while Agent Skills teach it *when* and *how* to use that capability responsibly. We authored three open-standard `SKILL.md` skills inside [`skills/`](./skills/README.md) that install directly into Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, and Antigravity with one command.
 
 ```bash
-# Install all 3 skills in one command
 npx skills add liyupi/cliphelper
 ```
 
-Or install a single skill by name:
+You can also install any individual skill on its own if you only want a specific workflow:
 
 ```bash
 npx skills add liyupi/cliphelper --skill cliphelper-mcp
@@ -187,134 +169,96 @@ npx skills add liyupi/cliphelper --skill ai-text-hygiene
 npx skills add liyupi/cliphelper --skill clipboard-workflow-architect
 ```
 
-| Skill | Purpose | Bundled Reference |
+| Skill | How It Helps Your Workflow | Bundled Reference |
 | --- | --- | --- |
-| [`cliphelper-mcp`](./skills/cliphelper-mcp/SKILL.md) | Teaches agents to search copied errors, code, screenshot OCR text, and Pinboards via `@cliphelper/mcp-server` while respecting secret redaction and locked-Pinboard isolation. | [`client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md) |
-| [`ai-text-hygiene`](./skills/ai-text-hygiene/SKILL.md) | Guides a deterministic **Audit → Sanitize → Verify** pass for hidden Unicode watermarks (`U+200B`, `U+202F`, `U+FEFF`, `U+00A0`, `U+00AD`), bidi spoofing overrides (`U+202A`–`U+202E`, `U+2066`–`U+2069`), smart typography, and 45+ URL trackers. | [`unicode-table.md`](./skills/ai-text-hygiene/references/unicode-table.md) |
-| [`clipboard-workflow-architect`](./skills/clipboard-workflow-architect/SKILL.md) | Inspects your workspace tech stack and generates custom importable Smart Pinboard regex rules + dynamic snippet packs (`{{date}}`, `{{time}}`, `{{uuid}}`, `{{clipboard}}`, `{{input:Label}}`) validated against `templates/schema.json`. | [`templates/schema.json`](./templates/schema.json) |
+| [`cliphelper-mcp`](./skills/cliphelper-mcp/SKILL.md) | Teaches AI agents to pull recent errors, code snippets, and screenshot OCR text from your clipboard safely while honoring locked-vault isolation | [`client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md) |
+| [`ai-text-hygiene`](./skills/ai-text-hygiene/SKILL.md) | Runs a verifiable Audit → Sanitize → Verify pass to strip hidden Unicode watermarks, Trojan Source bidi overrides, smart typography, and 45+ URL tracking parameters | [`unicode-table.md`](./skills/ai-text-hygiene/references/unicode-table.md) |
+| [`clipboard-workflow-architect`](./skills/clipboard-workflow-architect/SKILL.md) | Reads your current project stack and generates custom Smart Pinboard regex rules plus dynamic snippet packs validated against `templates/schema.json` | [`templates/schema.json`](./templates/schema.json) |
 
-See [skills/README.md](./skills/README.md) for per-client install paths and local validation (`npm run validate:skills`).
+## Clean Hidden AI Watermarks and Tracking Links Locally
 
----
+Text copied from LLM web interfaces routinely contains invisible characters such as Narrow No-Break Space (`U+202F`), Zero-Width Space (`U+200B`), and BOM (`U+FEFF`), alongside curly quotes and em-dashes that quietly break shell commands, YAML files, SQL queries, and code diffs. Our standalone [`@cliphelper/ai-text-cleaner`](./packages/ai-text-cleaner/) package inspects exact Unicode offsets, cleans hidden characters, strips over 45 URL tracking parameters (`utm_*`, `fbclid`, `gclid`, `spm`, `si`, `igshid`), and masks leaked API keys right in your terminal or application code.
 
-## 3. AI Text & Watermark Cleaner (`@cliphelper/ai-text-cleaner`)
+<p align="center">
+  <img src="./assets/illustrations/ai-watermark-cleaner.jpg" alt="ClipHelper AI Invisible Watermark, URL Tracker Stripper, and API Key Redaction visual flow" width="100%" />
+</p>
 
-LLMs routinely inject invisible characters like Narrow No-Break Space (`U+202F`), Zero-Width Space (`U+200B`), BOM (`U+FEFF`), and curly dashes/quotes that silently break shell scripts, YAML, SQL, and code diffs.
-
-### CLI Quick Start
+You can pipe your system clipboard straight through the CLI without installing anything beyond Node.js:
 
 ```bash
-# Clean invisible watermarks + smart typography + 45+ URL trackers in a pipe
+# Strip invisible AI watermarks, smart punctuation, and 45+ URL trackers on macOS
 pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --clean --strip-urls | pbcopy
 
-# Inspect exact Unicode offsets & leaked credentials as JSON
+# Inspect exact Unicode codepoint offsets and leaked credentials as JSON
 pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --inspect
 
-# Redact OpenAI/Anthropic/AWS/Stripe/GitHub/Slack/JWT/PEM secrets
+# Redact OpenAI, Anthropic, AWS, Stripe, GitHub, Slack, JWT, and PEM secrets
 pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --redact | pbcopy
 ```
 
-### Library API (ESM + TypeScript)
+If you prefer calling the cleaner programmatically from Node.js or TypeScript, import the zero-dependency ESM module directly:
 
 ```js
 import { detectAnomalies, cleanAiText, redactSecrets } from './packages/ai-text-cleaner/src/index.mjs';
 
 const report = detectAnomalies('Run\u200Bthis\u202F—\u201Cnow\u201D');
-// => report.anomalies lists exact index + U+200B, U+202F, U+2014, U+201C, U+201D
+// report.anomalies pinpoints exact indices for U+200B, U+202F, U+2014, U+201C, U+201D
 
-const cleaned = cleanAiText('Visit https://jianqiezhushou.com/?utm_source=hn&fbclid=123\u200B', {
+const cleaned = cleanAiText('Visit https://jianqiezhushou.com/?utm_source=github&fbclid=123\u200B', {
   stripUrls: true,
 });
-// => { text: 'Visit https://jianqiezhushou.com/', changed: true, stats: { ... } }
+// { text: 'Visit https://jianqiezhushou.com/', changed: true, stats: { ... } }
 
 const safe = redactSecrets('AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE');
-// => { text: 'AWS_ACCESS_KEY_ID=[REDACTED:AWS_ACCESS_KEY_ID]', redacted: true, ... }
+// { text: 'AWS_ACCESS_KEY_ID=[REDACTED:AWS_ACCESS_KEY_ID]', redacted: true, ... }
 ```
 
----
+## Import Ready-Made Smart Pinboard and Snippet Packs
 
-## 4. Curated Smart Pinboard & Snippet Packs (`templates/`)
+To help you organize recurring clips from day one, [`templates/`](./templates/) includes four validated JSON packs covering smart auto-sorting rules, dynamic variable snippets (`{{date}}`, `{{time}}`, `{{uuid}}`, `{{clipboard}}`, `{{input:Label}}`), and one-click cleaning pipelines. Open ClipHelper Settings → Pinboards & Snippets → Import Pack to load any file below, or run `node scripts/validate-templates.mjs` after customizing your own pack.
 
-Import directly into ClipHelper 2.0 (**Settings → Pinboards & Snippets → Import Pack**) or let the `clipboard-workflow-architect` skill generate one tailored to your codebase:
-
-| Pack | Smart Pinboard Rules | Dynamic Snippets | Pipelines |
+| Template Pack | Automatic Smart Pinboard Rules | Dynamic Snippets Included | Built-In Pipelines |
 | --- | --- | --- | --- |
-| [`templates/developers.json`](./templates/developers.json) | Code, Clean URLs, JSON, Error Traces | Git cleanup, Conventional Commits, Docker, PostgreSQL, SemVer Regex, cURL | Safe Error Trace Paste |
-| [`templates/designers.json`](./templates/designers.json) | HEX, OKLCH/HSL/RGB Colors, Figma Links, SVG | Tailwind v4 `@theme`, fluid `clamp()`, Focus Ring, Handoff Checklist | Clean Figma Copy |
-| [`templates/ai-workflows.json`](./templates/ai-workflows.json) | AI Watermark Auto-Clean, System Prompts | Code Review, Root-Cause Debug, RFC Spec, EN↔ZH Translator, PR Diff Summary | AI Watermark Auto-Clean + Safe Pre-Flight |
-| [`templates/bilingual-office.json`](./templates/bilingual-office.json) | Meeting Links (Zoom/Meet/Teams/Feishu), Tax IDs / Invoices | EN/ZH Follow-up Emails, Bilingual Invoice Block, Meeting Notes, Weekly Update | Clean Office Paste |
+| [`developers.json`](./templates/developers.json) | Code blocks, clean URLs, JSON payloads, stack traces | Git branch cleanup, Conventional Commits, Docker, PostgreSQL, SemVer regex, cURL | Safe Error Trace Paste |
+| [`designers.json`](./templates/designers.json) | HEX, OKLCH, HSL, RGB colors, Figma links, inline SVG | Tailwind v4 `@theme`, fluid `clamp()`, focus rings, handoff checklists | Clean Figma Copy |
+| [`ai-workflows.json`](./templates/ai-workflows.json) | AI watermark auto-clean, reusable system prompts | Code review, root-cause debug, RFC outline, EN↔ZH polishing, PR diff summary | AI Watermark Clean + Secret Redaction |
+| [`bilingual-office.json`](./templates/bilingual-office.json) | Meeting links (Zoom, Meet, Teams, Feishu), tax IDs | EN/ZH follow-up emails, bilingual invoice blocks, meeting notes, weekly updates | Clean Office Paste |
 
-Validate all packs locally with `node scripts/validate-templates.mjs`.
+## How ClipHelper Compares Honestly
 
----
+Every clipboard manager excels in a different environment. If you live exclusively inside Apple's ecosystem and rely heavily on an iOS custom keyboard, **Paste** offers a great experience. If you want an all-in-one Mac launcher, **Raycast** is hard to beat. If you only ever work on Windows and want a classic lightweight utility, **Ditto** has proven itself for years. **ClipHelper 2.0** is crafted for developers, designers, and AI power users who move across **macOS, Windows, Linux, and mobile browsers**, want **zero-knowledge LAN, WebDAV, and cloud sync**, and want safe **MCP + Agent Skills** integration out of the box.
 
-## Honest Feature Comparison
-
-Every clipboard manager makes different trade-offs. Here is how **ClipHelper 2.0** compares alongside widely used international and OS built-in clipboard tools:
-
-| Feature | **ClipHelper 2.0** | **Paste** | **Raycast** | **Ditto** | **Windows Win+V** | **macOS Built-in** |
+| Capability | **ClipHelper 2.0** | **Paste** | **Raycast** | **Ditto** | **Windows Win+V** | **macOS Built-in** |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Platforms** | macOS, Windows, Linux + Mobile Web `/cloud` | macOS, iOS, iPadOS | macOS (Win beta) | Windows | Windows | macOS (Universal Clipboard) |
-| **Local-first SQLite History** | Yes (Native Rust) | Yes (iCloud sync) | Yes | Yes | Basic (~25 items) | Single item only |
+| **Local-First SQLite History** | Yes (Native Rust) | Yes (iCloud) | Yes | Yes | Basic (~25 items) | Single item only |
 | **LAN P2P, WebDAV & E2EE Sync** | **Yes (Zero-Knowledge)** | iCloud only | Raycast Cloud | LAN only | Microsoft Account | iCloud Handoff |
-| **Local MCP Server + Secret Redaction** | **Yes (MIT OSS)** | No | Extensions | No | No | No |
-| **AI Watermark & URL Tracker Cleaner** | **Yes (MIT OSS)** | No | Extensions | No | No | No |
+| **Local MCP + Auto Secret Redaction** | **Yes (MIT OSS)** | No | Extensions | No | No | No |
+| **AI Watermark & URL Cleaner** | **Yes (MIT OSS)** | No | Extensions | No | No | No |
 | **AI Agent Skills (`SKILL.md`)** | **Yes (3 MIT Skills)** | No | No | No | No | No |
 | **Offline Screenshot OCR** | **Yes (EN + ZH)** | No | No | No | No | Live Text only |
-| **Open Source** | Companion toolkit (MIT) | Proprietary | Extensions OSS | Full OSS (GPL) | Built-in OS | Built-in OS |
 | **Pricing Model** | Free core + Yearly or All-Inclusive Lifetime | Subscription / Setapp | Free + Pro sub | Free | Free (OS) | Free (OS) |
 
-> **Honest take**: If you live 100% inside Apple's ecosystem and want native iOS keyboard sync, **Paste** is a polished choice. If you want an all-in-one Mac launcher, **Raycast** is great. If you want a classic Windows-only utility, **Ditto** has stood the test of time. **ClipHelper 2.0** is built for engineers, designers, and AI power users who work across **macOS, Windows, Linux, and mobile browsers**, want **zero-knowledge LAN/WebDAV/Cloud E2EE sync**, and want clipboard history wired safely into **Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, and Antigravity**.
+## Download ClipHelper 2.0 or Try 7 Free Browser Tools
 
----
+If you are ready to try the desktop app, download the signed native installer for your operating system from [jianqiezhushou.com/en#download](https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) — Apple Silicon and Intel Macs use a single Apple-notarized Universal `.dmg`, Windows 10 and 11 ship with a native x64 `.exe`, and Linux builds are available as `.AppImage` and `.deb`. You can also access your encrypted clips from any smartphone browser at [jianqiezhushou.com/en/cloud](https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper).
 
-## Download ClipHelper 2.0 Desktop
+Even if you do not want to install desktop software right now, you can open any of our **7 free client-side browser tools** directly with no login and zero server uploads. Clean invisible AI characters with the [Invisible Character & AI Watermark Remover](https://jianqiezhushou.com/en/tools/invisible-character-remover?utm_source=github&utm_medium=readme&utm_campaign=cliphelper), send encrypted text to your phone via [Cross-Device Online Clipboard & QR](https://jianqiezhushou.com/en/tools/online-clipboard?utm_source=github&utm_medium=readme&utm_campaign=cliphelper), strip messy HTML or broken PDF line breaks in [Remove Formatting & Markdown Converter](https://jianqiezhushou.com/en/tools/remove-formatting?utm_source=github&utm_medium=readme&utm_campaign=cliphelper), extract screenshot text offline with [Image-to-Text OCR](https://jianqiezhushou.com/en/tools/image-to-text?utm_source=github&utm_medium=readme&utm_campaign=cliphelper), format payloads and strip link trackers in [JSON / SQL / JWT Workbench](https://jianqiezhushou.com/en/tools/json-formatter?utm_source=github&utm_medium=readme&utm_campaign=cliphelper), inspect palettes and WCAG ratios in [Color Converter (HEX / RGB / HSL / OKLCH)](https://jianqiezhushou.com/en/tools/color-converter?utm_source=github&utm_medium=readme&utm_campaign=cliphelper), or test patterns and naming cases in [Regex Extractor & Case Converter](https://jianqiezhushou.com/en/tools/regex-extractor?utm_source=github&utm_medium=readme&utm_campaign=cliphelper).
 
-| Platform | Download |
-| --- | --- |
-| **macOS** (Apple Silicon & Intel Universal, Apple Notarized) | [Download Universal `.dmg`](https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) |
-| **Windows** (Windows 10 / 11 x64) | [Download Windows `.exe`](https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) |
-| **Linux** (`.AppImage` & `.deb`) | [Official Downloads](https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) |
-| **iPhone / Android Browser** | [Mobile Web Cloud Clipboard (`/cloud`)](https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) |
+## Documentation, Local Tests & License
 
----
+To explore further, browse our bilingual guides covering [Quick Start](./docs/en/quick-start.md), [MCP Setup](./docs/en/mcp-setup.md), [Agent Skills](./skills/README.md), [LAN & WebDAV Sync](./docs/en/lan-webdav-sync.md), [Privacy & E2EE Architecture](./docs/en/privacy-architecture.md), and [FAQ](./docs/en/faq.md), or visit the full [Online Documentation Center](https://jianqiezhushou.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=cliphelper). Contributions and security reports are always welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md) and [SECURITY.md](./SECURITY.md).
 
-## 7 Free Client-Side Developer Web Tools
-
-No sign-up, zero server uploads — everything executes locally inside your browser:
-
-1. **[Invisible Character & AI Watermark Remover](https://jianqiezhushou.com/en/tools/invisible-character-remover?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Visualize and strip `U+200B`, `U+202F`, `U+FEFF`, bidi overrides, and smart quotes.
-2. **[Cross-Device Online Clipboard & QR Share](https://jianqiezhushou.com/en/tools/online-clipboard?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Share encrypted text snippets between computer and phone via instant QR or 6-digit code.
-3. **[Remove Formatting, PDF Line Healer & Markdown](https://jianqiezhushou.com/en/tools/remove-formatting?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Strip rich HTML styles, fix broken PDF line breaks, and convert cleanly to Markdown.
-4. **[Offline Image-to-Text OCR (EN & ZH)](https://jianqiezhushou.com/en/tools/image-to-text?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Paste any screenshot (`Cmd/Ctrl + V`) to extract text locally via WebAssembly.
-5. **[JSON / SQL / JWT Workbench & URL Cleaner](https://jianqiezhushou.com/en/tools/json-formatter?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Validate JSON, format SQL, decode JWT payloads, and strip 45+ URL trackers offline.
-6. **[Color Converter (HEX / RGB / HSL / OKLCH)](https://jianqiezhushou.com/en/tools/color-converter?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Extract color palettes from text/CSS and inspect WCAG AA/AAA contrast ratios.
-7. **[Regex Extractor, Line Deduplicator & Case Converter](https://jianqiezhushou.com/en/tools/regex-extractor?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)** — Test Smart Pinboard regexes, extract emails/URLs/IPs, deduplicate lines, and convert 8 naming cases.
-
----
-
-## Documentation, Tests & Star History
-
-- **English Guides**: [Quick Start](./docs/en/quick-start.md) · [MCP Setup](./docs/en/mcp-setup.md) · [Agent Skills](./skills/README.md) · [LAN & WebDAV Sync](./docs/en/lan-webdav-sync.md) · [Privacy & E2EE Architecture](./docs/en/privacy-architecture.md) · [FAQ](./docs/en/faq.md)
-- **中文文档**: [快速开始](./docs/zh/quick-start.md) · [MCP 接入指南](./docs/zh/mcp-setup.md) · [Agent Skills 目录](./skills/README.md) · [局域网与 WebDAV 同步](./docs/zh/lan-webdav-sync.md) · [隐私与加密架构](./docs/zh/privacy-architecture.md) · [常见问题](./docs/zh/faq.md)
-- **Community**: [Contributing](./CONTRIBUTING.md) · [Security Policy](./SECURITY.md) · [Online Documentation](https://jianqiezhushou.com/en/docs?utm_source=github&utm_medium=readme&utm_campaign=cliphelper)
-
-Run the complete automated verification suite locally (Node 22+, zero install):
+You can verify all unit tests, end-to-end MCP stdio checks, template schemas, and Agent Skills locally on Node.js 22+ with a single command:
 
 ```bash
 npm test
-# 1. node --test packages/ai-text-cleaner/test/cleaner.test.mjs
-# 2. node --test packages/mcp-server/test/mcp.test.mjs
-# 3. node scripts/validate-templates.mjs
-# 4. node scripts/validate-skills.mjs
 ```
+
+Everything inside `liyupi/cliphelper` — including `@cliphelper/mcp-server`, `@cliphelper/ai-text-cleaner`, all three Agent Skills, and every template pack — is open-sourced under the **[MIT License](./LICENSE)**.
 
 <p align="center">
   <a href="https://star-history.com/#liyupi/cliphelper&Date">
-    <img src="https://api.star-history.com/svg?repos=liyupi/cliphelper&type=Date" alt="Star History Chart" width="600" />
+    <img src="https://api.star-history.com/svg?repos=liyupi/cliphelper&type=Date" alt="ClipHelper Star History Chart" width="600" />
   </a>
 </p>
-
-## License
-
-All code, CLI tools, MCP server, AI Agent Skills, and template packs in `liyupi/cliphelper` are licensed under the **[MIT License](./LICENSE)**.
