@@ -4,7 +4,7 @@ import { createStdioTransport } from './protocol.mjs';
 
 export const SERVER_INFO = Object.freeze({
   name: '@cliphelper/mcp-server',
-  version: '0.1.0',
+  version: '0.1.1',
 });
 
 export const SUPPORTED_PROTOCOL_VERSIONS = Object.freeze([
@@ -162,9 +162,24 @@ function makeTextResult(payload, isError = false) {
 export async function createMcpServer(options = {}) {
   const store = await createClipboardStore({ dbPath: options.dbPath });
 
+  function ensureMcpEnabled() {
+    if (typeof store.isMcpEnabled === 'function' && !store.isMcpEnabled()) {
+      return makeTextResult(
+        {
+          error:
+            'MCP clipboard access is disabled in ClipHelper Settings -> Sync & AI. Enable "Allow local AI assistants to read clips" to allow access.',
+        },
+        true,
+      );
+    }
+    return null;
+  }
+
   async function callTool(name, args = {}) {
     switch (name) {
       case 'search_clipboard': {
+        const denied = ensureMcpEnabled();
+        if (denied) return denied;
         if (typeof args.query !== 'string' || args.query.trim().length === 0) {
           return makeTextResult({ error: 'Parameter "query" must be a non-empty string.' }, true);
         }
@@ -184,6 +199,8 @@ export async function createMcpServer(options = {}) {
       }
 
       case 'get_recent_clips': {
+        const denied = ensureMcpEnabled();
+        if (denied) return denied;
         const limit = clampLimit(args.limit, 10, 50);
         const clips = store.getRecentClips({
           limit,
@@ -199,6 +216,8 @@ export async function createMcpServer(options = {}) {
       }
 
       case 'list_pinboards': {
+        const denied = ensureMcpEnabled();
+        if (denied) return denied;
         const includeCounts = args.include_counts !== false;
         const pinboards = store.listPinboards({ includeCounts });
         return makeTextResult({

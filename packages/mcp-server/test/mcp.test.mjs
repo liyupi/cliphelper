@@ -644,4 +644,52 @@ describe('ClipHelper MCP Server (end-to-end stdio JSON-RPC 2.0)', () => {
       await client.close();
     }
   });
+
+  it('denies clipboard tools when mcpEnabled is false and excludes enc:v1: vault ciphertext', async () => {
+    const secDir = mkdtempSync(join(tmpdir(), 'cliphelper-mcp-sec-'));
+    try {
+      const disabledPath = join(secDir, 'disabled-mcp.json');
+      writeFileSync(
+        disabledPath,
+        JSON.stringify({
+          mcpEnabled: false,
+          pinboards: [{ id: 'pb-1', name: 'General', isLocked: false }],
+          clips: [{ id: 'c-1', content: 'Should never be read when MCP is disabled', pinboardId: 'pb-1' }],
+        }),
+      );
+      const client = startMcpClient(disabledPath);
+      try {
+        await client.request('initialize', { protocolVersion: '2024-11-05' });
+        const res = await client.request('tools/call', { name: 'get_recent_clips', arguments: {} });
+        assert.equal(res.result.isError, true);
+        assert.ok(res.result.content[0].text.includes('disabled'));
+      } finally {
+        await client.close();
+      }
+
+      const encPath = join(secDir, 'enc-vault.json');
+      writeFileSync(
+        encPath,
+        JSON.stringify({
+          mcpEnabled: true,
+          pinboards: [{ id: 'pb-1', name: 'General', isLocked: false }],
+          clips: [
+            { id: 'c-ok', content: 'Visible plain clip', pinboardId: 'pb-1' },
+            { id: 'c-enc', title: 'enc:v1:aaaa', content: 'enc:v1:bbbbcccc', pinboardId: 'pb-1' },
+          ],
+        }),
+      );
+      const encClient = startMcpClient(encPath);
+      try {
+        await encClient.request('initialize', { protocolVersion: '2024-11-05' });
+        const clipsRes = parseToolJson(await encClient.request('tools/call', { name: 'get_recent_clips', arguments: {} }));
+        assert.equal(clipsRes.count, 1);
+        assert.equal(clipsRes.clips[0].id, 'c-ok');
+      } finally {
+        await encClient.close();
+      }
+    } finally {
+      rmSync(secDir, { recursive: true, force: true });
+    }
+  });
 });

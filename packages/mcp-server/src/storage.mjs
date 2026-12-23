@@ -158,8 +158,20 @@ class JsonClipboardStore {
     return map;
   }
 
+  isMcpEnabled() {
+    const raw = readFileSync(this.filePath, 'utf8');
+    const data = JSON.parse(raw);
+    return data.mcpEnabled !== false;
+  }
+
   _isClipAccessible(clip, pbMap) {
     if (clip.is_deleted || clip.isDeleted || clip.is_locked || clip.isLocked || clip.is_sensitive || clip.isSensitive) {
+      return false;
+    }
+    if (typeof clip.content === 'string' && clip.content.startsWith('enc:v1:')) {
+      return false;
+    }
+    if (typeof clip.title === 'string' && clip.title.startsWith('enc:v1:')) {
       return false;
     }
     const pbId = clip.pinboard_id ?? clip.pinboardId;
@@ -293,6 +305,22 @@ class SqliteClipboardStore {
     );
   }
 
+  isMcpEnabled() {
+    return this._withDb((db, _schema, tables) => {
+      if (!tables.has('app_settings')) return true;
+      try {
+        const row = db
+          .prepare("SELECT value FROM app_settings WHERE key = 'settings_json'")
+          .get();
+        if (!row || typeof row.value !== 'string') return true;
+        const parsed = JSON.parse(row.value);
+        return parsed?.mcpEnabled !== false;
+      } catch {
+        return true;
+      }
+    });
+  }
+
   listPinboards({ includeCounts = true } = {}) {
     return this._withDb((db, schema, tables) => {
       if ((schema === 'v2_desktop' || schema === 'v2') && tables.has('pinboards')) {
@@ -375,6 +403,8 @@ class SqliteClipboardStore {
     if (clipCols.has('is_locked')) where.push('COALESCE(c.is_locked, 0) = 0');
     if (clipCols.has('is_sensitive')) where.push('COALESCE(c.is_sensitive, 0) = 0');
     if (clipCols.has('is_secret')) where.push('COALESCE(c.is_secret, 0) = 0');
+    where.push("COALESCE(c.content, '') NOT LIKE 'enc:v1:%'");
+    if (clipCols.has('title')) where.push("COALESCE(c.title, '') NOT LIKE 'enc:v1:%'");
     if (clipCols.has('expires_at')) {
       where.push('(c.expires_at IS NULL OR c.expires_at > ?)');
       params.push(Math.floor(Date.now() / 1000));
@@ -556,6 +586,7 @@ export async function createClipboardStore(options = {}) {
       backend: 'empty',
       dbPath: null,
       checkedPaths: checked,
+      isMcpEnabled: () => true,
       listPinboards: () => [],
       getRecentClips: () => [],
       searchClipboard: () => [],
@@ -568,6 +599,7 @@ export async function createClipboardStore(options = {}) {
       backend: store.backend,
       dbPath: resolvedPath,
       checkedPaths: checked,
+      isMcpEnabled: () => store.isMcpEnabled(),
       listPinboards: (opts) => store.listPinboards(opts),
       getRecentClips: (opts) => store.getRecentClips(opts),
       searchClipboard: (opts) => store.searchClipboard(opts),
@@ -589,6 +621,7 @@ export async function createClipboardStore(options = {}) {
     backend: store.backend,
     dbPath: resolvedPath,
     checkedPaths: checked,
+    isMcpEnabled: () => store.isMcpEnabled(),
     listPinboards: (opts) => store.listPinboards(opts),
     getRecentClips: (opts) => store.getRecentClips(opts),
     searchClipboard: (opts) => store.searchClipboard(opts),
