@@ -3,7 +3,13 @@
   "version": "0.1.0",
   "description": "Local Model Context Protocol (MCP) server connecting ClipHelper clipboard history & Pinboards to Claude Code, Cursor, Codex, Windsurf, DeepSeek Harness, and Antigravity with built-in automatic secret redaction and locked-pinboard isolation.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
+  "dependencies": {
+    "@cliphelper/ai-text-cleaner": "^0.1.0"
+  },
   "main": "./src/index.mjs",
   "exports": {
     ".": "./src/index.mjs"

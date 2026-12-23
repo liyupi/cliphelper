@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Zero-dependency library & CLI to detect and strip AI Unicode watermarks (U+200B, U+202F, U+FEFF), bidi overrides, smart typography, 45+ URL tracking parameters, and leaked secrets.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",

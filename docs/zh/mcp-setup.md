@@ -28,11 +28,8 @@
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -43,9 +40,7 @@
 ## 2. Claude Code 配置
 
 ```bash
-claude mcp add cliphelper -- \
-  node --no-warnings=ExperimentalWarning \
-  /你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs
+claude mcp add cliphelper -- npx -y @cliphelper/mcp-server
 ```
 
 运行 `claude mcp list` 确认注册成功。
@@ -56,11 +51,8 @@ claude mcp add cliphelper -- \
 
 ```toml
 [mcp_servers.cliphelper]
-command = "node"
-args = [
-  "--no-warnings=ExperimentalWarning",
-  "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-]
+command = "npx"
+args = ["-y", "@cliphelper/mcp-server"]
 ```
 
 ## 4. Windsurf 配置
@@ -71,11 +63,8 @@ args = [
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -89,11 +78,8 @@ args = [
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -107,15 +93,14 @@ args = [
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
 ```
+
+*（如需离线从克隆源码直接启动，可将上述配置改为 `"command": "node"` 与 `"args": ["--no-warnings=ExperimentalWarning", "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"]`，无需 `npm install`。）*
 
 ---
 

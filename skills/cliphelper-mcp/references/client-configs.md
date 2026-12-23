@@ -4,12 +4,9 @@ Drop-in configuration snippets for connecting `@cliphelper/mcp-server` to **Clau
 
 ## Prerequisites
 
-1. **Node.js >= 22.5** (`node -v`) — uses built-in `node:sqlite`, zero `npm install` needed.
-2. Clone the repository locally:
-   ```bash
-   git clone https://github.com/liyupi/cliphelper.git
-   ```
-3. Replace `/ABSOLUTE/PATH/TO/cliphelper` in the snippets below with your real local path (run `pwd` inside the cloned directory to get it).
+1. **Node.js >= 22.5** (`node -v`) — uses built-in `node:sqlite`.
+2. Recommended: run directly via `npx -y @cliphelper/mcp-server` (no git clone needed).
+3. Offline audit alternative: clone `https://github.com/liyupi/cliphelper.git` and point `command` to `node` + `packages/mcp-server/bin/mcp-server.mjs`.
 
 ---
 
@@ -18,9 +15,7 @@ Drop-in configuration snippets for connecting `@cliphelper/mcp-server` to **Clau
 ### CLI (Recommended — User or Project Scope)
 
 ```bash
-claude mcp add cliphelper -- \
-  node --no-warnings=ExperimentalWarning \
-  /ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs
+claude mcp add cliphelper -- npx -y @cliphelper/mcp-server
 ```
 
 Verify registration:
@@ -35,11 +30,8 @@ claude mcp list
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -55,11 +47,8 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (workspace):
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -75,11 +64,8 @@ Add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.cliphelper]
-command = "node"
-args = [
-  "--no-warnings=ExperimentalWarning",
-  "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-]
+command = "npx"
+args = ["-y", "@cliphelper/mcp-server"]
 ```
 
 Optional custom database path in TOML:
@@ -99,11 +85,8 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -121,11 +104,8 @@ For DeepSeek Harness or any agent harness supporting standard `mcpServers` stdio
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -141,11 +121,8 @@ Add to `~/.gemini/antigravity/mcp_config.json` (or your Antigravity plugin's MCP
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }

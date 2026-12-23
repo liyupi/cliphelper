@@ -28,11 +28,8 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -45,9 +42,7 @@ Restart Cursor (or reload MCP servers in **Settings → MCP**). You should see 5
 Register via CLI:
 
 ```bash
-claude mcp add cliphelper -- \
-  node --no-warnings=ExperimentalWarning \
-  /ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs
+claude mcp add cliphelper -- npx -y @cliphelper/mcp-server
 ```
 
 Verify with `claude mcp list`.
@@ -58,11 +53,8 @@ Add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.cliphelper]
-command = "node"
-args = [
-  "--no-warnings=ExperimentalWarning",
-  "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-]
+command = "npx"
+args = ["-y", "@cliphelper/mcp-server"]
 ```
 
 ## 4. Windsurf
@@ -73,11 +65,8 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -91,11 +80,8 @@ For DeepSeek Harness or any harness supporting standard `mcpServers` stdio JSON 
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -109,15 +95,14 @@ Add to `~/.gemini/antigravity/mcp_config.json`:
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
 ```
+
+*(Prefer running directly from source with zero `npm install`? Replace `command`/`args` with `"command": "node"` and `"args": ["--no-warnings=ExperimentalWarning", "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"]`.)*
 
 ---
 

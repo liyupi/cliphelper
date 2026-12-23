@@ -8,8 +8,8 @@
 <p align="center">
   <a href="https://jianqiezhushou.com/?utm_source=github&utm_medium=readme_zh&utm_campaign=cliphelper&utm_content=badge-site"><img src="https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99-jianqiezhushou.com-635BFF?style=for-the-badge" alt="官方网站" /></a>
   <a href="https://jianqiezhushou.com/#download?utm_source=github&utm_medium=readme_zh&utm_campaign=cliphelper&utm_content=badge-dl"><img src="https://img.shields.io/badge/%E5%85%8D%E8%B4%B9%E4%B8%8B%E8%BD%BD-Mac_%7C_Win_%7C_Linux-0F172A?style=for-the-badge" alt="下载剪切助手 2.0" /></a>
+  <a href="https://www.npmjs.com/org/cliphelper"><img src="https://img.shields.io/badge/npm-@cliphelper_v0.1.0-CB3837?style=for-the-badge&logo=npm" alt="npm 官方包" /></a>
   <a href="https://jianqiezhushou.com/tools?utm_source=github&utm_medium=readme_zh&utm_campaign=cliphelper&utm_content=badge-tools"><img src="https://img.shields.io/badge/7_%E6%AC%BE%E5%9C%A8%E7%BA%BF%E5%B7%A5%E5%85%B7-%E7%BA%AF%E6%9C%AC%E5%9C%B0%E9%9B%B6%E4%B8%8A%E4%BC%A0-10B981?style=for-the-badge" alt="7 款免费在线工具" /></a>
-  <a href="https://github.com/liyupi/cliphelper"><img src="https://img.shields.io/github/stars/liyupi/cliphelper?style=for-the-badge&logo=github&color=F59E0B" alt="GitHub Stars" /></a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@
   <img src="./assets/screenshots/shelf-dark.png" alt="剪切助手 2.0 底部悬浮画廊深色模式实拍，展示文本、截图 OCR、链接、语法高亮代码和色卡" width="100%" />
 </p>
 
-如果你习惯全程把双手留在键盘上，可以随时切换到屏幕中央的光标 1–9 极速列表模式，按一下数字键就能直接完成粘贴。当剪贴历史积累到几千条时，点击搜索框会在画廊左侧平滑展开零遮挡筛选面板，你可以按内容类型、时间范围（支持今天、近 7 天和近 30 天）以及来源应用快速缩小范围，筛选过程中完全不会挡住右侧的卡片预览。
+如果你习惯全程把双手留在键盘上，可以随时切换到屏幕中央的光标 1–9 极速列表模式，按一下数字键就能直接完成粘贴。遇到需要提取截图里文字的场景，选中图片卡片按下空格键就能打开高清速览弹窗，软件会在本地离线识别图片中的中英文文字，整个过程不经过任何云端服务器，在弹窗底部还可以直接触发 AI 快捷动作（翻译中英、一键总结、解释代码报错、整理为表格）、打开 76 项纯本地文本变换工坊，或者把多条内容放进顺序粘贴队列，在填写表格时自动按顺序粘贴并补发 Tab 或回车键。
 
 <table>
 <tr>
@@ -53,48 +53,45 @@
   <sub><b>光标 1–9 极速列表</b> — 紧贴输入位置弹出，左侧按数字快速挑选，右侧同步预览完整正文并支持回车直贴。</sub>
 </td>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/search-filter.png" width="100%" alt="剪切助手 2.0 零遮挡内嵌搜索与筛选面板" /><br>
-  <sub><b>毫秒搜索与零遮挡筛选</b> — 按内容格式、时间段和真实来源软件精准筛选，整排卡片始终清晰完整。</sub>
-</td>
-</tr>
-</table>
-
-遇到需要提取截图里文字的场景，选中图片卡片按下空格键就能打开高清速览弹窗。软件会在本地离线识别图片中的中英文文字，整个过程不经过任何云端服务器；在弹窗底部还可以直接触发 AI 快捷动作（翻译中英、一键总结、解释代码报错、整理为表格）、打开 76 项纯本地文本变换工坊，或者把多条内容放进顺序粘贴队列，在填写表格时自动按顺序粘贴并补发 Tab 或回车键。
-
-<table>
-<tr>
-<td width="50%" valign="top">
   <img src="./assets/screenshots/quicklook-ocr.png" width="100%" alt="剪切助手 2.0 空格速览弹窗、离线 OCR 识字与 AI 快捷动作" /><br>
   <sub><b>空格速览与离线截图 OCR</b> — 左侧无损放大检视原图，右侧自动提取中英文文字，下方直达 AI 快捷动作与文本清洗。</sub>
 </td>
-<td width="50%" valign="top">
-  <img src="./assets/screenshots/settings-appearance.png" width="100%" alt="剪切助手 2.0 外观设置中心，包含深浅主题预览、五向窗口停靠与特色音效" /><br>
-  <sub><b>五向窗口停靠与趣味音效</b> — 支持深浅及跟随系统主题、上下左右与光标五种窗口形态，并完整保留原版经典与彩蛋音效。</sub>
-</td>
 </tr>
 </table>
 
-在隐私防护上，剪切助手默认就把安全边界立在了最前面。软件会自动跳过 1Password、Bitwarden、KeePassXC 和系统钥匙串等密码管理器的复制动作，当检测到你正在共享屏幕或录屏时会自动模糊正文，而重要凭证或私密内容可以放进独立的本地私密保险箱，通过 Argon2id 与 AES-256-GCM 加密锁存并配有 24 位恢复密钥。
+当剪贴历史积累到几千条时，点击搜索框会在画廊左侧平滑展开零遮挡筛选面板，你可以按内容类型、时间范围（支持今天、近 7 天和近 30 天）以及来源应用快速缩小范围，筛选过程中完全不会挡住右侧的卡片预览。
+
+<p align="center">
+  <img src="./assets/screenshots/search-filter.png" alt="剪切助手 2.0 零遮挡内嵌搜索与筛选面板实拍，按类型、时间段与来源应用精准过滤" width="100%" />
+</p>
+
+在外观定制与隐私防护上，剪切助手既照顾个性化手感，也默认把安全边界立在最前面。你可以自由切换浅色、深色与跟随系统主题、上下左右与光标五种窗口停靠形态以及原版经典和趣味彩蛋音效；同时软件会自动跳过 1Password、Bitwarden、KeePassXC 和系统钥匙串等密码管理器的复制动作，并在共享屏幕或录屏时自动模糊正文。
 
 <table>
 <tr>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/privacy-vault.png" width="100%" alt="剪切助手 2.0 隐私与规则设置页，支持密码管理器白名单、自动安全模糊与智能分组规则" /><br>
-  <sub><b>自动跳过密码软件与智能分组</b> — 带真实软件图标的忽略名单一目了然，同时支持用正则规则把链接、代码和色值自动归类。</sub>
+  <img src="./assets/screenshots/settings-appearance.png" width="100%" alt="剪切助手 2.0 外观设置中心，包含深浅主题预览、五向窗口停靠与特色音效" /><br>
+  <sub><b>五向窗口停靠与趣味音效</b> — 支持深浅及跟随系统主题、五种窗口形态，并完整保留原版经典与彩蛋音效。</sub>
 </td>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/locked-vault.png" width="100%" alt="剪切助手 2.0 本地私密保险箱毛玻璃锁定界面" /><br>
-  <sub><b>独立隔离的本地私密保险箱</b> — 解锁前所有敏感记录完全遮蔽，并且从底层 SQL 开始隔离全局搜索与外部 AI 检索。</sub>
+  <img src="./assets/screenshots/privacy-vault.png" width="100%" alt="剪切助手 2.0 隐私与规则设置页，支持密码管理器白名单、自动安全模糊与智能分组规则" /><br>
+  <sub><b>自动跳过密码软件与智能分组</b> — 带真实软件图标的忽略名单一目了然，并支持正则规则把链接、代码和色值自动归类。</sub>
 </td>
 </tr>
 </table>
+
+针对重要凭证或私密资料，你可以放进独立的本地私密保险箱，通过 Argon2id 与 AES-256-GCM 加密锁存并配有 24 位恢复密钥。解锁前所有敏感记录完全遮蔽，并且从底层 SQL 开始彻底隔离全局搜索与外部 AI 检索。
+
+<p align="center">
+  <img src="./assets/screenshots/locked-vault.png" alt="剪切助手 2.0 本地私密保险箱毛玻璃锁定界面" width="76%" />
+</p>
 
 ## 跨电脑与手机浏览器的零知识安全同步
 
 很多人平时会在公司的 Mac、家里的 Windows 电脑和手边的手机之间频繁切换，但又担心把剪贴板明文交到云端不安全。剪切助手采用端到端零知识加密架构，所有需要同步的内容都会先在你的本机通过 Argon2id 派生密钥并完成 AES-256-GCM 加密，随后才发送出去，服务器只保存无法还原的密文。
 
 <p align="center">
-  <img src="./assets/illustrations/cross-device-sync.jpg" alt="剪切助手跨设备零知识加密同步架构图，覆盖 macOS、Windows、Linux 与手机网页云剪贴板 /cloud" width="100%" />
+  <img src="./assets/illustrations/cross-device-sync-zh.jpg" alt="剪切助手跨设备零知识加密同步架构图，覆盖 macOS、Windows、Linux 与手机网页云剪贴板 /cloud" width="100%" />
 </p>
 
 在软件的同步中心里，你可以根据自己的习惯自由挑选同步方案。同一局域网下可以用免费的局域网 P2P 四位配对码直接互传大文件，苹果设备之间可以开启 Apple iCloud 无账号自动同步，拥有群晖 NAS 或坚果云的用户可以接入自有 WebDAV；如果想随时在手机上查看电脑刚复制的内容，只需要打开手机浏览器扫描设置里的二维码进入 [`/cloud`](https://jianqiezhushou.com/cloud?utm_source=github&utm_medium=readme_zh&utm_campaign=cliphelper)，输入端到端口令即可实时解密读取并回传给电脑。
@@ -108,7 +105,7 @@
 写代码排障时，我们经常刚在终端复制了一大段报错堆栈，或者截了一张包含报错信息的图片，接着还得来回切换窗口粘贴给 AI。本仓库开源的 [`@cliphelper/mcp-server`](./packages/mcp-server/) 借助 Node.js 22 内置的 `node:sqlite` 模块，在严格只读模式下把剪贴板历史直接连通给你的 AI 编程助手，让它们按需检索近期复制的文本、代码和截图 OCR 内容。
 
 <p align="center">
-  <img src="./assets/illustrations/architecture-mcp.jpg" alt="剪切助手本地 MCP 与自动密钥脱敏安全架构图，展示离线 SQLite 隔离保险箱、只读脱敏服务与主流 AI 编程客户端" width="100%" />
+  <img src="./assets/illustrations/architecture-mcp-zh.jpg" alt="剪切助手本地 MCP 与自动密钥脱敏安全架构图，展示离线 SQLite 隔离保险箱、只读脱敏服务与主流 AI 编程客户端" width="100%" />
 </p>
 
 为了杜绝隐私和密钥外泄，MCP 服务在 SQL 查询层就直接排除了所有锁定保险箱和敏感标记条目，并且在返回结果前自动执行全量密钥脱敏，将 OpenAI、Anthropic、AWS、Stripe、GitHub、Slack、JWT 以及 PEM 私钥替换为安全占位符。整个服务只通过本机 stdio 通信，不发起任何外部网络请求，全部源码就在仓库里随时可供审计。
@@ -121,11 +118,7 @@
 | `clean_ai_text` | 自动清除 AI 隐形水印、双向攻击控制符、弯引号与 45 种以上链接追踪参数 | 纯本地确定性算法，零网络外呼 |
 | `redact_secrets` | 在发送给大模型前主动扫描并脱敏任意文本中的敏感凭证 | 全部匹配规则开源透明、可自行扩展 |
 
-接入过程非常轻松，在 Node.js 22.5 及以上环境中不需要安装任何第三方依赖，直接把仓库克隆到本地即可开始配置。
-
-```bash
-git clone https://github.com/liyupi/cliphelper.git
-```
+接入过程非常轻松，我们已经在 npm 正式发布了 [`@cliphelper/mcp-server`](https://www.npmjs.com/package/@cliphelper/mcp-server)，只要电脑安装了 Node.js 22.5 及以上版本，不用克隆代码仓库，通过 `npx` 一行配置就能直接接入。
 
 如果你使用 **Cursor**，只需要把下面这段配置放进 `~/.cursor/mcp.json` 中即可生效。
 
@@ -133,11 +126,8 @@ git clone https://github.com/liyupi/cliphelper.git
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -146,12 +136,10 @@ git clone https://github.com/liyupi/cliphelper.git
 如果你使用 **Claude Code**，直接在终端运行下面这行注册命令就可以马上开始对话调用。
 
 ```bash
-claude mcp add cliphelper -- \
-  node --no-warnings=ExperimentalWarning \
-  /你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs
+claude mcp add cliphelper -- npx -y @cliphelper/mcp-server
 ```
 
-如需查看 **Codex CLI**、**Windsurf**、**DeepSeek Harness**、**Antigravity** 的完整配置方式，或者想指定自定义数据库路径与兼容旧版 v1 SQLite 数据，可以继续翻阅 [MCP 接入指南](./docs/zh/mcp-setup.md) 和 [`skills/cliphelper-mcp/references/client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md)。
+如果你想离线源码运行，也可以克隆本仓库后直接用 `node --no-warnings=ExperimentalWarning /你的绝对路径/cliphelper/packages/mcp-server/bin/mcp-server.mjs` 启动，无需执行 `npm install`。如需查看 **Codex CLI**、**Windsurf**、**DeepSeek Harness**、**Antigravity** 的完整配置方式，或者想指定自定义数据库路径与兼容旧版 v1 SQLite 数据，可以继续翻阅 [MCP 接入指南](./docs/zh/mcp-setup.md) 和 [`skills/cliphelper-mcp/references/client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md)。
 
 ## 一行命令安装 3 套 AI Agent Skills
 
@@ -180,26 +168,26 @@ npx skills add liyupi/cliphelper --skill clipboard-workflow-architect
 从各类大模型网页端复制文本时，内容中常常隐藏着窄不换行空格（`U+202F`）、零宽空格（`U+200B`）和 BOM（`U+FEFF`），粘贴进终端命令、YAML 配置或 SQL 脚本后往往会导致莫名其妙的语法报错。本仓库提供的 [`@cliphelper/ai-text-cleaner`](./packages/ai-text-cleaner/) 可以把这些隐藏字符、45 种以上的 URL 追踪参数以及泄露的 API 密钥在本机一次性处理干净。
 
 <p align="center">
-  <img src="./assets/illustrations/ai-watermark-cleaner.jpg" alt="剪切助手 AI 隐形水印清理、URL 去追踪参数与 API 密钥脱敏原理流程图" width="100%" />
+  <img src="./assets/illustrations/ai-watermark-cleaner-zh.jpg" alt="剪切助手 AI 隐形水印清理、URL 去追踪参数与 API 密钥脱敏原理流程图" width="100%" />
 </p>
 
-你可以直接把系统的剪贴板管道接入命令行工具，整个过程完全在本地执行，无需安装额外依赖包。
+你可以直接通过 [`@cliphelper/ai-text-cleaner`](https://www.npmjs.com/package/@cliphelper/ai-text-cleaner) 把系统剪贴板管道接入命令行工具，整个过程完全在本地执行，无需克隆仓库。
 
 ```bash
 # 通过管道一键清除 AI 隐形水印、弯引号与 45 种以上 URL 追踪参数（macOS 示例）
-pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --clean --strip-urls | pbcopy
+pbpaste | npx -y @cliphelper/ai-text-cleaner --clean --strip-urls | pbcopy
 
 # 输出 JSON 诊断报告，精确定位隐藏码位偏移量与泄露密钥
-pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --inspect
+pbpaste | npx -y @cliphelper/ai-text-cleaner --inspect
 
 # 发送给 AI 前自动屏蔽 OpenAI、Anthropic、AWS、Stripe、GitHub、Slack、JWT 和 PEM 私钥
-pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --redact | pbcopy
+pbpaste | npx -y @cliphelper/ai-text-cleaner --redact | pbcopy
 ```
 
-如果你希望在自己的 Node.js 脚本或前端项目里调用这套清洗能力，也可以直接引入对应的零依赖 ESM 模块。
+如果你希望在自己的 Node.js 脚本或前端项目里调用这套清洗能力，可以通过 `npm install @cliphelper/ai-text-cleaner` 安装并引入纯 ESM 模块。
 
 ```js
-import { detectAnomalies, cleanAiText, redactSecrets } from './packages/ai-text-cleaner/src/index.mjs';
+import { detectAnomalies, cleanAiText, redactSecrets } from '@cliphelper/ai-text-cleaner';
 
 const report = detectAnomalies('测试\u200B文本\u202F—\u201C引号\u201D');
 // report.anomalies 会返回 U+200B、U+202F、U+2014、U+201C、U+201D 的精确位置

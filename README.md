@@ -8,8 +8,8 @@
 <p align="center">
   <a href="https://jianqiezhushou.com/en?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-site"><img src="https://img.shields.io/badge/Website-jianqiezhushou.com-635BFF?style=for-the-badge" alt="Official Website" /></a>
   <a href="https://jianqiezhushou.com/en#download?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-dl"><img src="https://img.shields.io/badge/Download-Mac_%7C_Win_%7C_Linux-0F172A?style=for-the-badge" alt="Download ClipHelper Desktop" /></a>
+  <a href="https://www.npmjs.com/org/cliphelper"><img src="https://img.shields.io/badge/npm-@cliphelper_v0.1.0-CB3837?style=for-the-badge&logo=npm" alt="npm Packages" /></a>
   <a href="https://jianqiezhushou.com/en/tools?utm_source=github&utm_medium=readme&utm_campaign=cliphelper&utm_content=badge-tools"><img src="https://img.shields.io/badge/7_Free_Web_Tools-Browser_Only-10B981?style=for-the-badge" alt="7 Free Client-Side Web Tools" /></a>
-  <a href="https://github.com/liyupi/cliphelper"><img src="https://img.shields.io/github/stars/liyupi/cliphelper?style=for-the-badge&logo=github&color=F59E0B" alt="GitHub Stars" /></a>
 </p>
 
 <p align="center">
@@ -44,7 +44,7 @@ Every time you copy a paragraph, a screenshot, a link, a block of code, or a Fig
   <img src="./assets/screenshots/shelf-dark.png" alt="ClipHelper 2.0 Visual Shelf Gallery in Dark Mode showing text, OCR screenshot, link, syntax-highlighted code, and OKLCH color swatch cards" width="100%" />
 </p>
 
-If you prefer keeping both hands on the keyboard, you can switch effortlessly to the centered Cursor 1–9 quick list, top shelf, or left and right side drawers. When your history grows into thousands of entries, clicking the search bar opens a zero-occlusion filter panel beside your cards so you can narrow down results by content type, time range (including the last 30 days), or source app without covering a single preview.
+If you prefer keeping both hands on the keyboard, you can switch effortlessly to the centered Cursor 1–9 quick list, top shelf, or left and right side drawers. Screenshots also become searchable text the moment you press the spacebar — Quick Look enlarges high-DPI captures offline, extracts English and Chinese text locally with zero cloud upload, and gives you one-click access to AI Quick Actions (Translate, Summarize, Explain Error, and Extract Table), 76 local text transforms, and sequential Paste Stack for rapid form filling.
 
 <table>
 <tr>
@@ -53,41 +53,38 @@ If you prefer keeping both hands on the keyboard, you can switch effortlessly to
   <sub><b>Cursor 1–9 Quick Menu</b> — Summon right where you type, preview full text on the right, and press a single number key to paste immediately.</sub>
 </td>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/search-filter.png" width="100%" alt="ClipHelper 2.0 Instant Search and Zero-Occlusion Filter Panel" /><br>
-  <sub><b>Zero-Occlusion Search &amp; Filters</b> — Filter by format, time range, and source application while keeping your card gallery completely unobstructed.</sub>
-</td>
-</tr>
-</table>
-
-Screenshots become searchable text the moment you press the spacebar. Quick Look enlarges high-DPI captures offline, extracts English and Chinese text locally with zero cloud upload, and gives you one-click access to AI Quick Actions (Translate, Summarize, Explain Error, and Extract Table), 76 local text transforms, and sequential Paste Stack for rapid form filling.
-
-<table>
-<tr>
-<td width="50%" valign="top">
   <img src="./assets/screenshots/quicklook-ocr.png" width="100%" alt="ClipHelper 2.0 Spacebar Quick Look with Offline Screenshot OCR and AI Quick Actions" /><br>
   <sub><b>Spacebar Quick Look &amp; Offline OCR</b> — Zoom screenshots, extract text completely offline, and trigger AI actions or text cleanup from one compact toolbar.</sub>
 </td>
-<td width="50%" valign="top">
-  <img src="./assets/screenshots/settings-appearance.png" width="100%" alt="ClipHelper 2.0 Appearance, 5-Way Window Docking, and Custom Sound Effects" /><br>
-  <sub><b>5-Way Docking, Dual Themes &amp; Sound Effects</b> — Pick Light, Dark, or System appearance, dock on any screen edge, and customize copy/paste feedback sounds.</sub>
-</td>
 </tr>
 </table>
 
-Privacy stays on by default rather than buried behind settings. ClipHelper automatically skips password managers like 1Password, Bitwarden, KeePassXC, and Keychain Access, blurs sensitive previews whenever a screen-sharing or recording app is active, and stores confidential clips inside a local Argon2id + AES-256-GCM Private Vault protected by a 24-character recovery key.
+When your history grows into thousands of entries, clicking the search bar opens a zero-occlusion filter panel beside your cards so you can narrow down results by content type, time range (including the last 30 days), or source application without covering a single preview.
+
+<p align="center">
+  <img src="./assets/screenshots/search-filter.png" alt="ClipHelper 2.0 Instant Search and Zero-Occlusion Filter Panel" width="100%" />
+</p>
+
+Customization and privacy stay thoughtfully balanced out of the box. You can pick Light, Dark, or System appearance, dock the panel on any edge of your display, and choose copy/paste feedback sounds, while ClipHelper automatically skips password managers like 1Password, Bitwarden, KeePassXC, and Keychain Access and blurs previews whenever screen sharing or recording is active.
 
 <table>
 <tr>
+<td width="50%" valign="top">
+  <img src="./assets/screenshots/settings-appearance.png" width="100%" alt="ClipHelper 2.0 Appearance, 5-Way Window Docking, and Custom Sound Effects" /><br>
+  <sub><b>5-Way Docking, Dual Themes &amp; Sound Effects</b> — Pick Light, Dark, or System appearance, dock on any screen edge, and customize feedback sounds.</sub>
+</td>
 <td width="50%" valign="top">
   <img src="./assets/screenshots/privacy-vault.png" width="100%" alt="ClipHelper 2.0 Privacy Rules, Password Manager Exclusion, and Smart Pinboard Rules" /><br>
   <sub><b>Password Exclusion &amp; Screen-Share Guard</b> — Built-in protection for popular password managers, automatic sensitive-item expiry, and regex Smart Pinboard rules.</sub>
 </td>
-<td width="50%" valign="top">
-  <img src="./assets/screenshots/locked-vault.png" width="100%" alt="ClipHelper 2.0 Locked Private Vault Overlay" /><br>
-  <sub><b>Isolated Private Vault</b> — Locked items stay concealed behind a frosted veil and are excluded at the SQL level from both global search and AI MCP queries.</sub>
-</td>
 </tr>
 </table>
+
+For confidential snippets and credentials, ClipHelper provides an isolated local Private Vault encrypted with Argon2id and AES-256-GCM and backed by a 24-character recovery key. Locked items stay concealed behind a frosted veil and are excluded at the SQL level from both global search and AI MCP queries.
+
+<p align="center">
+  <img src="./assets/screenshots/locked-vault.png" alt="ClipHelper 2.0 Locked Private Vault Overlay" width="76%" />
+</p>
 
 ## Sync Seamlessly Across Computers and Phone Browsers
 
@@ -121,11 +118,7 @@ Every query automatically excludes locked vault entries and sensitive flags insi
 | `clean_ai_text` | Strip hidden Unicode watermarks, bidi spoofing characters, smart quotes, and URL trackers | Pure local deterministic transform with zero external requests |
 | `redact_secrets` | Scan and mask leaked credentials in arbitrary text before sending it to an LLM | Transparent regex rules fully auditable inside this repository |
 
-Getting started takes about thirty seconds on Node.js 22.5 or newer without running `npm install`. Clone this repository locally and point your AI client to the bundled executable.
-
-```bash
-git clone https://github.com/liyupi/cliphelper.git
-```
+Getting started takes seconds on Node.js 22.5 or newer using our published npm package [`@cliphelper/mcp-server`](https://www.npmjs.com/package/@cliphelper/mcp-server) — no repository clone needed.
 
 For **Cursor**, add the following entry to `~/.cursor/mcp.json`:
 
@@ -133,11 +126,8 @@ For **Cursor**, add the following entry to `~/.cursor/mcp.json`:
 {
   "mcpServers": {
     "cliphelper": {
-      "command": "node",
-      "args": [
-        "--no-warnings=ExperimentalWarning",
-        "/ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs"
-      ]
+      "command": "npx",
+      "args": ["-y", "@cliphelper/mcp-server"]
     }
   }
 }
@@ -146,12 +136,10 @@ For **Cursor**, add the following entry to `~/.cursor/mcp.json`:
 For **Claude Code**, register the server in a single shell command:
 
 ```bash
-claude mcp add cliphelper -- \
-  node --no-warnings=ExperimentalWarning \
-  /ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs
+claude mcp add cliphelper -- npx -y @cliphelper/mcp-server
 ```
 
-Detailed configurations for **Codex CLI**, **Windsurf**, **DeepSeek Harness**, **Antigravity**, custom `CLIPHELPER_DB_PATH` overrides, and legacy v1 SQLite databases live in [docs/en/mcp-setup.md](./docs/en/mcp-setup.md) and [`skills/cliphelper-mcp/references/client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md).
+If you prefer auditing and running directly from a local git clone with zero `npm install`, point your client to `node --no-warnings=ExperimentalWarning /ABSOLUTE/PATH/TO/cliphelper/packages/mcp-server/bin/mcp-server.mjs`. Detailed configurations for **Codex CLI**, **Windsurf**, **DeepSeek Harness**, **Antigravity**, custom `CLIPHELPER_DB_PATH` overrides, and legacy v1 SQLite databases live in [docs/en/mcp-setup.md](./docs/en/mcp-setup.md) and [`skills/cliphelper-mcp/references/client-configs.md`](./skills/cliphelper-mcp/references/client-configs.md).
 
 ## Install 3 AI Agent Skills in One Command
 
@@ -183,23 +171,23 @@ Text copied from LLM web interfaces routinely contains invisible characters such
   <img src="./assets/illustrations/ai-watermark-cleaner.jpg" alt="ClipHelper AI Invisible Watermark, URL Tracker Stripper, and API Key Redaction visual flow" width="100%" />
 </p>
 
-You can pipe your system clipboard straight through the CLI without installing anything beyond Node.js:
+You can pipe your system clipboard straight through [`@cliphelper/ai-text-cleaner`](https://www.npmjs.com/package/@cliphelper/ai-text-cleaner) using `npx` without cloning the repo:
 
 ```bash
 # Strip invisible AI watermarks, smart punctuation, and 45+ URL trackers on macOS
-pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --clean --strip-urls | pbcopy
+pbpaste | npx -y @cliphelper/ai-text-cleaner --clean --strip-urls | pbcopy
 
 # Inspect exact Unicode codepoint offsets and leaked credentials as JSON
-pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --inspect
+pbpaste | npx -y @cliphelper/ai-text-cleaner --inspect
 
 # Redact OpenAI, Anthropic, AWS, Stripe, GitHub, Slack, JWT, and PEM secrets
-pbpaste | node packages/ai-text-cleaner/bin/cli.mjs --redact | pbcopy
+pbpaste | npx -y @cliphelper/ai-text-cleaner --redact | pbcopy
 ```
 
-If you prefer calling the cleaner programmatically from Node.js or TypeScript, import the zero-dependency ESM module directly:
+If you prefer calling the cleaner programmatically from Node.js or TypeScript, install `@cliphelper/ai-text-cleaner` and import the zero-dependency ESM module directly:
 
 ```js
-import { detectAnomalies, cleanAiText, redactSecrets } from './packages/ai-text-cleaner/src/index.mjs';
+import { detectAnomalies, cleanAiText, redactSecrets } from '@cliphelper/ai-text-cleaner';
 
 const report = detectAnomalies('Run\u200Bthis\u202F—\u201Cnow\u201D');
 // report.anomalies pinpoints exact indices for U+200B, U+202F, U+2014, U+201C, U+201D
