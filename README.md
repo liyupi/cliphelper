@@ -41,7 +41,7 @@ Everything inside this repository works standalone right after cloning, without 
 Every time you copy a paragraph, a screenshot, a link, a block of code, or a Figma color swatch, ClipHelper automatically recognizes its type and attaches the real icon of the application it came from. Pressing your global shortcut brings up a clean visual shelf so you can spot the exact item you need and paste it back without breaking your flow.
 
 <p align="center">
-  <img src="./assets/screenshots/shelf-dark.png" alt="ClipHelper 2.0 Visual Shelf Gallery in Dark Mode showing text, OCR screenshot, link, syntax-highlighted code, and OKLCH color swatch cards" width="100%" />
+  <img src="./assets/screenshots/en/shelf-dark.png" alt="ClipHelper 2.0 Visual Shelf Gallery in Dark Mode showing text, OCR screenshot, link, syntax-highlighted code, and OKLCH color swatch cards" width="100%" />
 </p>
 
 If you prefer keeping both hands on the keyboard, you can switch effortlessly to the centered Cursor 1–9 quick list, top shelf, or left and right side drawers. Screenshots also become searchable text the moment you press the spacebar — Quick Look enlarges high-DPI captures offline, extracts English and Chinese text locally with zero cloud upload, and gives you one-click access to AI Quick Actions (Translate, Summarize, Explain Error, and Extract Table), 76 local text transforms, and sequential Paste Stack for rapid form filling.
@@ -49,11 +49,11 @@ If you prefer keeping both hands on the keyboard, you can switch effortlessly to
 <table>
 <tr>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/cursor-mode.png" width="100%" alt="ClipHelper 2.0 Cursor 1 to 9 Quick Menu with live preview" /><br>
+  <img src="./assets/screenshots/en/cursor-mode.png" width="100%" alt="ClipHelper 2.0 Cursor 1 to 9 Quick Menu with live preview" /><br>
   <sub><b>Cursor 1–9 Quick Menu</b> — Summon right where you type, preview full text on the right, and press a single number key to paste immediately.</sub>
 </td>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/quicklook-ocr.png" width="100%" alt="ClipHelper 2.0 Spacebar Quick Look with Offline Screenshot OCR and AI Quick Actions" /><br>
+  <img src="./assets/screenshots/en/quicklook-ocr.png" width="100%" alt="ClipHelper 2.0 Spacebar Quick Look with Offline Screenshot OCR and AI Quick Actions" /><br>
   <sub><b>Spacebar Quick Look &amp; Offline OCR</b> — Zoom screenshots, extract text completely offline, and trigger AI actions or text cleanup from one compact toolbar.</sub>
 </td>
 </tr>
@@ -62,7 +62,7 @@ If you prefer keeping both hands on the keyboard, you can switch effortlessly to
 When your history grows into thousands of entries, clicking the search bar opens a zero-occlusion filter panel beside your cards so you can narrow down results by content type, time range (including the last 30 days), or source application without covering a single preview.
 
 <p align="center">
-  <img src="./assets/screenshots/search-filter.png" alt="ClipHelper 2.0 Instant Search and Zero-Occlusion Filter Panel" width="100%" />
+  <img src="./assets/screenshots/en/search-filter.png" alt="ClipHelper 2.0 Instant Search and Zero-Occlusion Filter Panel" width="100%" />
 </p>
 
 Customization and privacy stay thoughtfully balanced out of the box. You can pick Light, Dark, or System appearance, dock the panel on any edge of your display, and choose copy/paste feedback sounds, while ClipHelper automatically skips password managers like 1Password, Bitwarden, KeePassXC, and Keychain Access and blurs previews whenever screen sharing or recording is active.
@@ -70,11 +70,11 @@ Customization and privacy stay thoughtfully balanced out of the box. You can pic
 <table>
 <tr>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/settings-appearance.png" width="100%" alt="ClipHelper 2.0 Appearance, 5-Way Window Docking, and Custom Sound Effects" /><br>
+  <img src="./assets/screenshots/en/settings-appearance.png" width="100%" alt="ClipHelper 2.0 Appearance, 5-Way Window Docking, and Custom Sound Effects" /><br>
   <sub><b>5-Way Docking, Dual Themes &amp; Sound Effects</b> — Pick Light, Dark, or System appearance, dock on any screen edge, and customize feedback sounds.</sub>
 </td>
 <td width="50%" valign="top">
-  <img src="./assets/screenshots/privacy-vault.png" width="100%" alt="ClipHelper 2.0 Privacy Rules, Password Manager Exclusion, and Smart Pinboard Rules" /><br>
+  <img src="./assets/screenshots/en/privacy-vault.png" width="100%" alt="ClipHelper 2.0 Privacy Rules, Password Manager Exclusion, and Smart Pinboard Rules" /><br>
   <sub><b>Password Exclusion &amp; Screen-Share Guard</b> — Built-in protection for popular password managers, automatic sensitive-item expiry, and regex Smart Pinboard rules.</sub>
 </td>
 </tr>
@@ -83,7 +83,7 @@ Customization and privacy stay thoughtfully balanced out of the box. You can pic
 For confidential snippets and credentials, ClipHelper provides an isolated local Private Vault encrypted with Argon2id and AES-256-GCM and backed by a 24-character recovery key. Locked items stay concealed behind a frosted veil and are excluded at the SQL level from both global search and AI MCP queries.
 
 <p align="center">
-  <img src="./assets/screenshots/locked-vault.png" alt="ClipHelper 2.0 Locked Private Vault Overlay" width="76%" />
+  <img src="./assets/screenshots/en/locked-vault.png" alt="ClipHelper 2.0 Locked Private Vault Overlay" width="76%" />
 </p>
 
 ## Sync Seamlessly Across Computers and Phone Browsers
@@ -97,7 +97,7 @@ Working across a MacBook at the office, a Windows desktop at home, and an iPhone
 You can choose whichever sync transport fits your setup best directly inside the Sync Center. Free LAN P2P transfers large files directly over Wi-Fi with a 4-digit pairing code, Apple iCloud keeps Mac devices aligned without an account, Bring-Your-Own WebDAV connects to Nutstore, Synology NAS, or Nextcloud, and our 500 MB lightweight E2EE Cloud Sync lets you scan a QR code on your phone browser to open [`/cloud`](https://jianqiezhushou.com/en/cloud?utm_source=github&utm_medium=readme&utm_campaign=cliphelper) and copy or send items right back to your desktop.
 
 <p align="center">
-  <img src="./assets/screenshots/sync-and-mcp.png" alt="ClipHelper 2.0 Sync Center showing LAN P2P, Apple iCloud, WebDAV, Pro E2EE Cloud Sync, Mobile Web QR, and Local MCP switch" width="88%" />
+  <img src="./assets/screenshots/en/sync-and-mcp.png" alt="ClipHelper 2.0 Sync Center showing LAN P2P, Apple iCloud, WebDAV, Pro E2EE Cloud Sync, Mobile Web QR, and Local MCP switch" width="88%" />
 </p>
 
 ## Connect Your Clipboard to AI Coding Agents via Local MCP
